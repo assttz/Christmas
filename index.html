@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas</title>
+  <title>Merry Christmas — Cây Thông 3D & Lời Chúc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -212,34 +212,52 @@
       font-weight: 700;
       color: #fafaff;
       letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wish-badge {
+      font-family: var(--code-font);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ffd466;
+      background: rgba(255, 212, 102, 0.14);
+      border: 1px solid rgba(255, 212, 102, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .code-bar-right {
-      width: 60px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
       color: #aaaab6;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    .sidebar-icon {
-      width: 15px;
-      height: 12px;
-      border: 1.4px solid #aaaab6;
-      border-radius: 2.5px;
-      position: relative;
+    .wish-next-btn {
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-family: var(--ui-font);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .sidebar-icon::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 5px;
-      width: 1.4px;
-      background: #aaaab6;
+    .wish-next-btn:hover {
+      background: rgba(125, 211, 252, 0.24);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .wish-next-btn:active {
+      transform: scale(0.95);
     }
 
     .code-body {
@@ -248,7 +266,10 @@
       font-size: 12.5px;
       line-height: 1.65;
       min-height: 178px;
+      max-height: 270px;
+      overflow-y: auto;
       overflow-x: auto;
+      scroll-behavior: smooth;
     }
 
     .code-line {
@@ -272,32 +293,11 @@
       color: #e3e5f2;
     }
 
+    .tok-kw { color: #fa85bc; font-weight: 600; }
     .tok-obj { color: #92d6ce; }
-    .tok-fn { color: #9cbfff; }
+    .tok-fn { color: #7dd3fc; }
     .tok-str { color: #a4dba2; }
-    .tok-punc { color: #e3e5f2; }
-
-    .code-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 14px;
-      background: #ffe7a8;
-      vertical-align: -2px;
-      margin-left: 1px;
-      animation: blink-cursor 0.85s steps(2, start) infinite;
-    }
-
-    @keyframes blink-cursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* Pure MP3 Music Bar */
-    .music-bar {
-      width: 100%;
-      max-width: 560px;
-      display: flex;
-      align-items: center;
+    .tok-punc { color: #cbd5e1; }
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
@@ -529,17 +529,19 @@
     </div>
 
     <!-- macOS Code Editor Greeting Box -->
-    <section id="code-window" class="code-window" title="Chạm để gõ lại lời chúc">
+    <section id="code-window" class="code-window" title="Chạm để đổi lời chúc khác">
       <div class="code-titlebar">
         <div class="traffic-lights">
           <span class="dot red"></span>
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <div class="code-title">Christmas</div>
+        <div class="code-title">
+          <span>Christmas.wish</span>
+          <span id="wish-badge" class="wish-badge">Wish 1/10</span>
+        </div>
         <div class="code-bar-right">
-          <span class="sidebar-icon" aria-hidden="true"></span>
-          <span>•••</span>
+          <button id="btn-next-wish" class="wish-next-btn" type="button" title="Đổi lời chúc mới">Lời chúc khác ↻</button>
         </div>
       </div>
       <div id="code-body" class="code-body"></div>
@@ -583,10 +585,10 @@
          3. Sửa tên hiển thị (title) và đường dẫn (src) bên dưới cho khớp tên file.
          ========================================================================= */
       const PLAYLIST = [
-        { title: '1. Bài hát Giáng sinh 1', src: 'music/bai1.mp3' },
-        { title: '2. Bài hát Giáng sinh 2', src: 'music/bai2.mp3' },
-        { title: '3. Bài hát Giáng sinh 3', src: 'music/bai3.mp3' },
-        { title: '4. Bài hát Giáng sinh 4', src: 'music/bai4.mp3' }
+        { title: '1. Bài hát Giáng sinh 1', src: './music/bai1.mp3' },
+        { title: '2. Bài hát Giáng sinh 2', src: './music/bai2.mp3' },
+        { title: '3. Bài hát Giáng sinh 3', src: './music/bai3.mp3' },
+        { title: '4. Bài hát Giáng sinh 4', src: './music/bai4.mp3' }
       ];
 
       /* =========================================================================
@@ -693,10 +695,36 @@
           glow: 'rgba(251, 113, 133, 0.45)',
           palette: ['#fcd34d', '#fb7185', '#fef3c7', '#fda4af', '#f59e0b'],
           tokens: [
-            'Bình An', 'Mùa Đông', 'Tuyết Trắng', 'Ấm Áp', 'Ước Mơ',
-            'Hạnh Phúc', 'Trăng Sao', 'Gió Bấc', 'Ngọn Nến', 'Yêu Thương',
-            'Hy Vọng', 'Khúc Ca', 'Rực Rỡ', 'Ánh Trăng', 'Hồn Thơ',
-            'Đêm Đông', 'Hoa Tuyết', 'Nắng Mai', 'Mây Trắng', 'Tâm Hồn'
+            'Truyện Kiều', 'Tràng giang', 'Tây Tiến', 'Đất Nước', 'Sóng',
+            'Vội vàng', 'Lặng lẽ Sa Pa', 'Ánh trăng', 'Xuân Diệu', 'Hàn Mặc Tử',
+            'Gió mùa', 'Hoa sữa', 'Nắng thu', 'Bình An', 'Mùa Đông',
+            'Tuyết Trắng', 'Ước Mơ', 'Khúc Ca', 'Ánh Trăng', 'Hồn Thơ'
+          ]
+        },
+        {
+          id: 'history',
+          label: '📜 Sử',
+          accent: '#ef4444',
+          glow: 'rgba(239, 68, 68, 0.45)',
+          palette: ['#f87171', '#fbbf24', '#ef4444', '#fde047', '#f59e0b'],
+          tokens: [
+            'Bạch Đằng 938', 'Điện Biên Phủ', '2/9/1945', '30/4/1975', 'Văn Lang',
+            'Hùng Vương', 'Đại Việt', 'Trần Hưng Đạo', 'Lý Thường Kiệt', 'Quang Trung',
+            'Hai Bà Trưng', 'Chi Lăng', 'Đông A', 'Nam quốc sơn hà', 'Bình Ngô đại cáo',
+            'Độc Lập', 'Tự Do', '1954', '1010 Thăng Long', 'Việt Nam'
+          ]
+        },
+        {
+          id: 'geo',
+          label: '🗺️ Địa',
+          accent: '#14b8a6',
+          glow: 'rgba(20, 184, 166, 0.45)',
+          palette: ['#34d399', '#38bdf8', '#2dd4bf', '#6ee7b7', '#22d3ee'],
+          tokens: [
+            'Hoàng Sa', 'Trường Sa', 'Trường Sơn', 'Fansipan 3143m', 'Vịnh Hạ Long',
+            'Sông Hồng', 'Cửu Long', 'Tây Nguyên', 'Lũng Cú', 'Mũi Cà Mau',
+            'Đèo Hải Vân', 'Phong Nha', 'Phú Quốc', 'Biển Đông', 'Chữ S',
+            'Sông Hương', 'Bạch Mã', 'Ba Vì', 'Côn Đảo', 'Đà Lạt'
           ]
         }
       ];
@@ -749,6 +777,8 @@
       const topUI = document.getElementById('top-ui');
       const codeWindow = document.getElementById('code-window');
       const codeBody = document.getElementById('code-body');
+      const wishBadge = document.getElementById('wish-badge');
+      const btnNextWish = document.getElementById('btn-next-wish');
       const musicBar = document.getElementById('music-bar');
       const btnReplay = document.getElementById('btn-replay');
       const btnRename = document.getElementById('btn-rename');
@@ -852,60 +882,280 @@
       trackSelect.addEventListener('change', (e) => playTrack(Number(e.target.value)));
 
       /* =========================================================================
-         4. MACOS CODE EDITOR GREETING TYPEWRITER
+         4. MACOS CODE EDITOR GREETING TYPEWRITER (10 WISHES)
          ========================================================================= */
+      const WISH_TEMPLATES = [
+        // Lời chúc 1
+        (name) => `giángSinh.gửi("Một lời chúc đến ${name}");
+
+tráiTim.mong("Bạn luôn bình an,
+mọi muộn phiền đều hóa thành mây khói,
+mọi khó khăn đều có lối để vượt qua,
+mọi ước mơ đều tìm được ngày thành hiện thực.");
+
+vũTrụ.hồiĐáp("Những điều tốt đẹp nhất");`,
+
+        // Lời chúc 2
+        () => `thờiGian.tiếpTục("Trôi về phía trước");
+
+mongBạn("Không còn phải tiếc nuối những điều đã qua,
+không còn phải bận lòng về những người đã rời đi,
+không còn phải che giấu những nỗi buồn trong lòng.");
+
+chúcBạn("Có đủ dũng khí để theo đuổi ước mơ,
+đủ kiên nhẫn để chờ đợi điều xứng đáng,
+đủ may mắn để gặp những người tử tế,
+và đủ bình yên để yêu lấy cuộc sống này.");
+
+giángSinh.kếtThúc("Nhưng những điều tốt đẹp thì không.");`,
+
+        // Lời chúc 3
+        () => `nếu (cuộcĐời.quáKhóKhăn()) {
+    hãyTin("Rồi mọi chuyện sẽ ổn thôi");
+    hãyChờ("Bình minh sau những ngày giông bão");
+    đừngQuên("Bạn luôn xứng đáng với hạnh phúc");
+}
+
+mongRằng("Những điều tốt đẹp sẽ tìm đến bạn,
+ngay cả trong những ngày bạn không mong đợi.");`,
+
+        // Lời chúc 4
+        (name) => `mùaĐông.ghéThăm("Mang theo chút gió lạnh");
+
+nhưng (tráiTim.của("${name}")) {
+    hãyGiữ("Ngọn lửa ấm áp và dịu dàng nhất");
+    đừngNgại("Mỉm cười với những điều nhỏ bé quanh mình");
+}
+
+giángSinh.nhắnNhủ("Chúc bạn một mùa Noel thật an lành và ấm áp.");`,
+
+        // Lời chúc 5
+        () => `ánhSao.chiếuSáng("Giữa bầu trời đêm tháng Mười Hai");
+
+khi (bạn.cảmThấyMệtMỏi()) {
+    hãyNghỉNgơi("Một chút thôi cũng không sao cả");
+    trảVề("Một phiên bản nhẹ nhàng và bình yên hơn của chính mình");
+}
+
+mongBạn("Luôn được yêu thương theo cách chân thành nhất.");`,
+
+        // Lời chúc 6
+        (name) => `tươngLai.mởRa("Những trang sách mới tinh khôi");
+
+chúc("${name}", "Mỗi ngày thức dậy đều có lý do để vui,
+mỗi bước chân đi đều gặp người đồng hành tử tế,
+mỗi nỗ lực thầm lặng đều nở hoa rực rỡ.");
+
+vũTrụ.ghiNhận("Mọi cố gắng của bạn đều xứng đáng.");`,
+
+        // Lời chúc 7
+        () => `thanhXuân.lưuGiữ("Những kỷ niệm đẹp nhất của tuổi trẻ");
+
+mongRằng("Dù thế giới ngoài kia có vội vã đến đâu,
+bạn vẫn giữ được sự trong trẻo trong ánh mắt,
+và niềm tin vào những điều tử tế trên đời.");
+
+nụCười.luônỞLại("Trên môi bạn hôm nay và cả mai sau.");`,
+
+        // Lời chúc 8
+        () => `đêmNoel.lắngNghe("Những điều ước chưa kịp nói thành lời");
+
+nếu (ướcMơ.cònXaVời()) {
+    hãyBướcTiếp("Từng bước nhỏ cũng là đang tiến gần hơn");
+    hãyTin("Phép màu vẫn luôn âm thầm diễn ra");
+}
+
+ôngGiàNoel.gửiTặng("Bình an, sức khỏe và thật nhiều niềm vui.");`,
+
+        // Lời chúc 9
+        (name) => `nămMới.đangĐến("Rất gần sau mùa Giáng sinh này");
+
+chúcBạn("${name} sẽ khép lại năm cũ thật nhẹ lòng,
+gói ghém những bài học quý giá mang theo,
+và đón chào chặng đường mới với thật nhiều may mắn.");
+
+hạnhPhúc.kíchHoạt("Chế độ luôn đồng hành cùng bạn.");`,
+
+        // Lời chúc 10
+        () => `nụCười.luônỞLại("Ngay cả khi mùa đông qua đi");
+
+tráiTim.gửiGắm("Cảm ơn bạn vì đã luôn kiên cường suốt thời gian qua,
+cảm ơn vì đã không bỏ cuộc giữa những ngày chông chênh.");
+
+giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhất thuộc về bạn!");`
+      ];
+
+      const CODE_KEYWORDS = new Set([
+        'nếu', 'nhưng', 'khi', 'trảVề', 'hãy', 'hãyTin', 'hãyChờ',
+        'hãyGiữ', 'hãyNghỉNgơi', 'hãyBướcTiếp', 'đừngQuên', 'đừngNgại',
+        'mongRằng', 'mongBạn', 'chúcBạn', 'chúc'
+      ]);
+
+      let currentWishIdx = Math.floor(Math.random() * WISH_TEMPLATES.length);
       let codeSegments = [];
       let totalCodeChars = 0;
       let typedChars = 0;
       let codePauseTimer = 0;
       let codeCharAccum = 0;
 
-      function buildGreetingSegments() {
-        const recipient = userName ? userName : 'bạn';
-        const lines = [
-          [
-            { cls: 'tok-obj', text: 'giángSinh' },
-            { cls: 'tok-punc', text: '.' },
-            { cls: 'tok-fn', text: 'gửi' },
-            { cls: 'tok-punc', text: '(' },
-            { cls: 'tok-str', text: `"Một lời chúc đến ${recipient}"` },
-            { cls: 'tok-punc', text: ');' }
-          ],
-          [],
-          [
-            { cls: 'tok-obj', text: 'tráiTim' },
-            { cls: 'tok-punc', text: '.' },
-            { cls: 'tok-fn', text: 'mong' },
-            { cls: 'tok-punc', text: '(' },
-            { cls: 'tok-str', text: '"Bạn luôn bình an,' }
-          ],
-          [
-            { cls: 'tok-str', text: '  mọi muộn phiền đều hóa thành mây khói,' }
-          ],
-          [
-            { cls: 'tok-str', text: '  mọi khó khăn đều có lối để vượt qua,' }
-          ],
-          [
-            { cls: 'tok-str', text: '  mọi ước mơ đều tìm được ngày thành hiện thực."' },
-            { cls: 'tok-punc', text: ');' }
-          ],
-          [],
-          [
-            { cls: 'tok-obj', text: 'vũTrụ' },
-            { cls: 'tok-punc', text: '.' },
-            { cls: 'tok-fn', text: 'hồiĐáp' },
-            { cls: 'tok-punc', text: '(' },
-            { cls: 'tok-str', text: '"Những điều tốt đẹp nhất"' },
-            { cls: 'tok-punc', text: ');' }
-          ]
-        ];
+      function tokenizeWish(rawText) {
+        const rawLines = rawText.split('\n');
+        const result = [];
+        let inString = false;
 
-        codeSegments = lines;
+        for (let li = 0; li < rawLines.length; li++) {
+          const line = rawLines[li];
+          if (line.length === 0) {
+            result.push([]);
+            continue;
+          }
+          const segs = [];
+          let i = 0;
+          while (i < line.length) {
+            if (inString) {
+              const closeIdx = line.indexOf('"', i);
+              if (closeIdx === -1) {
+                segs.push({ cls: 'tok-str', text: line.slice(i) });
+                i = line.length;
+              } else {
+                segs.push({ cls: 'tok-str', text: line.slice(i, closeIdx + 1) });
+                i = closeIdx + 1;
+                inString = false;
+              }
+            } else if (line[i] === '"') {
+              const closeIdx = line.indexOf('"', i + 1);
+              if (closeIdx === -1) {
+                segs.push({ cls: 'tok-str', text: line.slice(i) });
+                i = line.length;
+                inString = true;
+              } else {
+                segs.push({ cls: 'tok-str', text: line.slice(i, closeIdx + 1) });
+                i = closeIdx + 1;
+              }
+            } else {
+              const rest = line.slice(i);
+              const wordMatch = rest.match(/^[\p{L}\p{N}_]+/u);
+              if (wordMatch) {
+                const word = wordMatch[0];
+                const afterChar = line[i + word.length];
+                let cls = 'tok-obj';
+                if (CODE_KEYWORDS.has(word)) cls = 'tok-kw';
+                else if (afterChar === '(') cls = 'tok-fn';
+                segs.push({ cls, text: word });
+                i += word.length;
+              } else {
+                segs.push({ cls: 'tok-punc', text: line[i] });
+                i += 1;
+              }
+            }
+          }
+          result.push(segs);
+        }
+        return result;
+      }
+
+      function pickNewWishIndex(avoidIdx) {
+        if (WISH_TEMPLATES.length <= 1) return 0;
+        let next = avoidIdx;
+        while (next === avoidIdx) {
+          next = Math.floor(Math.random() * WISH_TEMPLATES.length);
+        }
+        return next;
+      }
+
+      function buildGreetingSegments(wishIdx) {
+        if (typeof wishIdx === 'number') {
+          currentWishIdx = (wishIdx + WISH_TEMPLATES.length) % WISH_TEMPLATES.length;
+        }
+        const recipient = userName ? userName : 'bạn';
+        const rawText = WISH_TEMPLATES[currentWishIdx](recipient);
+        codeSegments = tokenizeWish(rawText);
+        if (wishBadge) {
+          wishBadge.textContent = `Wish ${currentWishIdx + 1}/${WISH_TEMPLATES.length}`;
+        }
+
         totalCodeChars = 0;
-        lines.forEach((segs) => {
+        codeSegments.forEach((segs) => {
           segs.forEach((s) => { totalCodeChars += s.text.length; });
           totalCodeChars += 1; // newline
         });
+        typedChars = 0;
+        codePauseTimer = 0;
+        codeCharAccum = 0;
+        renderCodeEditor();
+      }
+
+      function renderCodeEditor() {
+        let remaining = typedChars;
+        let html = '';
+        let cursorPlaced = false;
+
+        for (let i = 0; i < codeSegments.length; i++) {
+          const segs = codeSegments[i];
+          let lineHtml = '';
+          let lineHasCursor = false;
+
+          if (segs.length === 0) {
+            if (remaining === 0 && !cursorPlaced) {
+              lineHasCursor = true;
+              cursorPlaced = true;
+            }
+            if (remaining > 0) remaining -= 1;
+          } else {
+            for (let j = 0; j < segs.length; j++) {
+              const s = segs[j];
+              if (remaining <= 0) {
+                if (!cursorPlaced) {
+                  lineHasCursor = true;
+                  cursorPlaced = true;
+                }
+                break;
+              }
+              const take = Math.min(remaining, s.text.length);
+              const slice = s.text.slice(0, take)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+              lineHtml += `<span class="${s.cls}">${slice}</span>`;
+              remaining -= take;
+              if (take < s.text.length) {
+                lineHasCursor = true;
+                cursorPlaced = true;
+                break;
+              }
+            }
+            if (remaining > 0) {
+              remaining -= 1; // newline
+            } else if (!cursorPlaced) {
+              lineHasCursor = true;
+              cursorPlaced = true;
+            }
+          }
+
+          const cursorHtml = lineHasCursor ? '<span class="code-cursor"></span>' : '';
+          html += `<div class="code-line"><span class="line-num">${i + 1}</span><span class="line-content">${lineHtml}${cursorHtml}</span></div>`;
+          if (cursorPlaced) break;
+        }
+
+        if (!cursorPlaced) {
+          html = html.replace(/<\/span><\/div>$/, '<span class="code-cursor"></span></span></div>');
+        }
+        codeBody.innerHTML = html;
+        codeBody.scrollTop = codeBody.scrollHeight;
+      }
+
+      function switchToNextWish() {
+        buildGreetingSegments(pickNewWishIndex(currentWishIdx));
+      }
+
+      btnNextWish.addEventListener('click', (e) => {
+        e.stopPropagation();
+        switchToNextWish();
+      });
+
+      codeWindow.addEventListener('click', () => {
+        switchToNextWish();
+      });
         typedChars = 0;
         codePauseTimer = 0;
         codeCharAccum = 0;
@@ -1065,6 +1315,7 @@
         blizzard.t = 0;
         blizzard.swapped = false;
         blizzard.targetModeId = targetId;
+        switchToNextWish();
       }
 
       /* =========================================================================
@@ -1809,7 +2060,7 @@
 
           // Update Code Editor Typewriter
           if (typedChars < totalCodeChars) {
-            codeCharAccum += dt * 30; // ~30 chars/sec
+            codeCharAccum += dt * 32; // ~32 chars/sec
             const step = Math.floor(codeCharAccum);
             if (step > 0) {
               codeCharAccum -= step;
@@ -1818,10 +2069,8 @@
             }
           } else {
             codePauseTimer += dt;
-            if (codePauseTimer >= 7.0) {
-              typedChars = 0;
-              codePauseTimer = 0;
-              renderCodeEditor();
+            if (codePauseTimer >= 8.0) {
+              buildGreetingSegments(currentWishIdx + 1);
             }
           }
         }
