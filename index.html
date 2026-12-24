@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas — Cây Thông 3D & Lời Chúc</title>
+  <title>Merry Christmas — Cây Thông 3D &amp; Lời Chúc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -36,7 +36,7 @@
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: max(8px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+      padding: max(8px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -55,17 +55,33 @@
       pointer-events: none;
     }
 
-    /* Top Toolbar: All 6 Modes + Replay & Rename */
+    /* Top Toolbar: 8 Modes + Replay & Rename */
     .top-ui {
       width: 100%;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 6px;
+      padding: 2px 2px 4px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.45s ease;
+    }
+
+    .top-ui::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .top-ui {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+      }
     }
 
     .top-ui.visible {
@@ -87,7 +103,9 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
       user-select: none;
+      touch-action: manipulation;
       transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -121,7 +139,9 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
       user-select: none;
+      touch-action: manipulation;
       transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -134,7 +154,7 @@
       transform: scale(0.95);
     }
 
-    /* Tree Stage Container (4:5 aspect ratio) */
+    /* Tree Stage Container */
     .stage-wrap {
       width: 100%;
       max-width: 560px;
@@ -182,7 +202,7 @@
       height: 36px;
       background: #26262e;
       border-bottom: 1px solid #32323a;
-      padding: 0 14px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -193,7 +213,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      width: 60px;
+      min-width: 54px;
     }
 
     .dot {
@@ -208,23 +228,23 @@
 
     .code-title {
       font-family: var(--ui-font);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #fafaff;
       letter-spacing: 0.2px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .wish-badge {
       font-family: var(--code-font);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: #ffd466;
       background: rgba(255, 212, 102, 0.14);
       border: 1px solid rgba(255, 212, 102, 0.35);
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
     }
 
@@ -232,9 +252,6 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
-      color: #aaaab6;
-      font-size: 12px;
     }
 
     .wish-next-btn {
@@ -247,6 +264,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -298,6 +316,28 @@
     .tok-fn { color: #7dd3fc; }
     .tok-str { color: #a4dba2; }
     .tok-punc { color: #cbd5e1; }
+
+    .code-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: #ffe7a8;
+      vertical-align: -2px;
+      margin-left: 1px;
+      animation: blink-cursor 0.85s steps(1) infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+
+    /* Pure MP3 Music Player Bar */
+    .music-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
@@ -329,6 +369,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      touch-action: manipulation;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
@@ -382,8 +423,8 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 40;
-      background: radial-gradient(circle at 50% 42%, rgba(7, 22, 38, 0.88) 0%, rgba(2, 5, 11, 0.96) 100%);
+      z-index: 999;
+      background: radial-gradient(circle at 50% 42%, rgba(7, 22, 38, 0.9) 0%, rgba(2, 5, 11, 0.97) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -391,7 +432,7 @@
       justify-content: center;
       padding: 20px;
       opacity: 1;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     .modal-overlay.hidden {
@@ -465,7 +506,7 @@
       border-radius: 12px;
       color: #ffffff;
       font-family: var(--ui-font);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -489,6 +530,7 @@
       color: #fffdf5;
       background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 8px 22px rgba(220, 38, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
@@ -517,10 +559,10 @@
   <canvas id="blizzard-canvas"></canvas>
 
   <main class="page-shell">
-    <!-- Top 6-Mode Selector + Replay & Rename -->
+    <!-- Top 8-Mode Selector + Replay & Rename -->
     <div id="top-ui" class="top-ui">
-      <button id="btn-replay" class="ctrl-btn" title="Xem lại từ đầu">↺</button>
-      <button id="btn-rename" class="ctrl-btn" title="Đổi tên người nhận">✎ Tên</button>
+      <button id="btn-replay" class="ctrl-btn" type="button" title="Xem lại từ đầu">↺</button>
+      <button id="btn-rename" class="ctrl-btn" type="button" title="Đổi tên người nhận">✎ Tên</button>
     </div>
 
     <!-- 3D Christmas Tree Stage -->
@@ -549,9 +591,9 @@
 
     <!-- Pure MP3 Music Player Bar -->
     <div id="music-bar" class="music-bar">
-      <button id="btn-prev" class="music-icon-btn" title="Bài trước">⏮</button>
-      <button id="btn-play" class="music-icon-btn" title="Phát / Tạm dừng">▶</button>
-      <button id="btn-next" class="music-icon-btn" title="Bài tiếp theo">⏭</button>
+      <button id="btn-prev" class="music-icon-btn" type="button" title="Bài trước">⏮</button>
+      <button id="btn-play" class="music-icon-btn" type="button" title="Phát / Tạm dừng">▶</button>
+      <button id="btn-next" class="music-icon-btn" type="button" title="Bài tiếp theo">⏭</button>
       <select id="track-select" class="track-select" aria-label="Chọn bài hát MP3"></select>
       <span id="music-status" class="music-status">Chưa tìm thấy file MP3</span>
     </div>
@@ -559,7 +601,7 @@
 
   <!-- Minimalist Christmas Welcome Modal -->
   <div id="welcome-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="christmas-card">
+    <form id="welcome-form" class="christmas-card" novalidate>
       <div class="modal-badge" aria-hidden="true">🎄</div>
       <h1 id="modal-title" class="modal-heading">Chào mừng đến với đêm Giáng sinh</h1>
       <input
@@ -570,19 +612,19 @@
         autocomplete="off"
         placeholder="Nhập tên của bạn..."
       />
-      <button id="btn-open-card" class="submit-btn">Mở Thiệp Giáng Sinh ✨</button>
-    </div>
+      <button id="btn-open-card" class="submit-btn" type="submit">Mở Thiệp Giáng Sinh ✨</button>
+    </form>
   </div>
 
   <script>
-    (() => {
+    (function () {
       'use strict';
 
       /* =========================================================================
-         DANH SÁCH NHẠC MP3 CỦA BẠN (HƯỚNG DẪN THÊM NHẠC LÊN GITHUB)
+         DANH SÁCH NHẠC MP3 (HƯỚNG DẪN THÊM NHẠC LÊN GITHUB)
          1. Tạo thư mục "music" cùng cấp với file index.html trên GitHub.
-         2. Upload các file nhạc MP3 vào thư mục "music" (ví dụ: bai1.mp3, bai2.mp3...).
-         3. Sửa tên hiển thị (title) và đường dẫn (src) bên dưới cho khớp tên file.
+         2. Upload các file nhạc MP3 vào thư mục "music" (bai1.mp3 -> bai4.mp3).
+         3. Sửa tên hiển thị (title) và đường dẫn (src) bên dưới cho khớp.
          ========================================================================= */
       const PLAYLIST = [
         { title: '1. Bài hát Giáng sinh 1', src: './music/bai1.mp3' },
@@ -592,7 +634,7 @@
       ];
 
       /* =========================================================================
-         1. CONSTANTS, 6 TREE MODES & STAGED TIMELINE
+         1. CONSTANTS, 8 TREE MODES & STAGED TIMELINE
          ========================================================================= */
       const STAGE_W = 720;
       const STAGE_H = 880;
@@ -600,27 +642,22 @@
       const WHITE = [248, 252, 255];
 
       const TIMELINE = {
-        // Giai đoạn 1: Cây thông & 3 hộp quà (0.0s -> 4.3s)
         trunkStart: 0.0,
         foliageStart: 0.15,
         foliageEnd: 4.2,
         giftStart: [0.35, 1.05, 1.75],
         giftDuration: 2.2,
 
-        // Giai đoạn 2: Dải đèn LED xoắn ốc (4.4s -> 6.6s)
         ledStart: 4.4,
         ledEnd: 6.6,
 
-        // Giai đoạn 3: Quả châu trang trí (6.7s -> 8.4s) -> Ngôi sao xuất hiện SAU CÙNG (8.5s -> 9.8s)
         ornamentStart: 6.7,
         ornamentEnd: 8.4,
         starStart: 8.5,
         starEnd: 9.8,
 
-        // Giai đoạn 4: Chữ "MERRY CHRISTMAS" từ trái sang phải (10.0s -> 12.6s)
         titleStart: 10.0,
 
-        // Giai đoạn 5: 3 chú mèo Noel + Ông già Noel (12.8s -> 17.2s)
         catStart: [12.8, 13.45, 14.1],
         catDuration: 2.2,
         santaStart: 14.75,
@@ -634,7 +671,7 @@
           label: '🎄 Cơ bản',
           accent: '#4ade80',
           glow: 'rgba(74, 222, 128, 0.42)',
-          tokens: null // Dùng đám mây ký tự lá ASCII 3D dày đặc
+          tokens: null
         },
         {
           id: 'math',
@@ -643,8 +680,8 @@
           glow: 'rgba(56, 189, 248, 0.42)',
           palette: ['#38bdf8', '#67e8f9', '#fde047', '#93c5fd', '#facc15'],
           tokens: [
-            'sin²x+cos²x=1', 'e^(iπ)+1=0', '∫eˣdx', 'Δ=b²-4ac', 'lim',
-            'logₐb', 'π=3.14', '∑', "f'(x)", '√x',
+            'sin²x+cos²x=1', 'e^(iπ)+1=0', '∫f(x)dx', 'Δ=b²-4ac', 'lim',
+            'logₐb', 'π≈3.14', '∑', "f'(x)", '√x',
             'a²+b²=c²', '∞', '∀x∈ℝ', 'Cₙᵏ', 'P(A|B)',
             'y=ax+b', 'det(A)', '|z|', 'cos 2x', 'tan x'
           ]
@@ -695,10 +732,10 @@
           glow: 'rgba(251, 113, 133, 0.45)',
           palette: ['#fcd34d', '#fb7185', '#fef3c7', '#fda4af', '#f59e0b'],
           tokens: [
-            'Truyện Kiều', 'Tràng giang', 'Tây Tiến', 'Đất Nước', 'Sóng',
-            'Vội vàng', 'Lặng lẽ Sa Pa', 'Ánh trăng', 'Xuân Diệu', 'Hàn Mặc Tử',
-            'Gió mùa', 'Hoa sữa', 'Nắng thu', 'Bình An', 'Mùa Đông',
-            'Tuyết Trắng', 'Ước Mơ', 'Khúc Ca', 'Ánh Trăng', 'Hồn Thơ'
+            'Trăng', 'Hoa', 'Gió', 'Mây', 'Sông',
+            'Núi', 'Xuân', 'Thơ', 'Nhớ', 'Thương',
+            'Bình Yên', 'Truyện Kiều', 'Tràng Giang', 'Tây Tiến', 'Sóng',
+            'Vội Vàng', 'Ánh Trăng', 'Mùa Đông', 'Ước Mơ', 'Khúc Ca'
           ]
         },
         {
@@ -708,10 +745,10 @@
           glow: 'rgba(239, 68, 68, 0.45)',
           palette: ['#f87171', '#fbbf24', '#ef4444', '#fde047', '#f59e0b'],
           tokens: [
-            'Bạch Đằng 938', 'Điện Biên Phủ', '2/9/1945', '30/4/1975', 'Văn Lang',
-            'Hùng Vương', 'Đại Việt', 'Trần Hưng Đạo', 'Lý Thường Kiệt', 'Quang Trung',
-            'Hai Bà Trưng', 'Chi Lăng', 'Đông A', 'Nam quốc sơn hà', 'Bình Ngô đại cáo',
-            'Độc Lập', 'Tự Do', '1954', '1010 Thăng Long', 'Việt Nam'
+            'Văn Lang', 'Bạch Đằng', 'Chi Lăng', 'Đống Đa', 'Điện Biên',
+            '1945', '1975', 'Hùng Vương', 'Lý Thường Kiệt', 'Trần Hưng Đạo',
+            'Quang Trung', 'Hai Bà Trưng', 'Đại Việt', 'Thăng Long', 'Đông A',
+            'Nam Quốc Sơn Hà', 'Bình Ngô', 'Độc Lập', 'Tự Do', 'Việt Nam'
           ]
         },
         {
@@ -721,10 +758,10 @@
           glow: 'rgba(20, 184, 166, 0.45)',
           palette: ['#34d399', '#38bdf8', '#2dd4bf', '#6ee7b7', '#22d3ee'],
           tokens: [
-            'Hoàng Sa', 'Trường Sa', 'Trường Sơn', 'Fansipan 3143m', 'Vịnh Hạ Long',
-            'Sông Hồng', 'Cửu Long', 'Tây Nguyên', 'Lũng Cú', 'Mũi Cà Mau',
-            'Đèo Hải Vân', 'Phong Nha', 'Phú Quốc', 'Biển Đông', 'Chữ S',
-            'Sông Hương', 'Bạch Mã', 'Ba Vì', 'Côn Đảo', 'Đà Lạt'
+            'Fansipan', 'Hạ Long', 'Trường Sơn', 'Mê Kông', 'Hoàng Sa',
+            'Trường Sa', 'Cửu Long', 'Đà Lạt', 'Sông Hồng', 'Tây Nguyên',
+            'Lũng Cú', 'Cà Mau', 'Hải Vân', 'Phong Nha', 'Phú Quốc',
+            'Biển Đông', 'Sông Hương', 'Bạch Mã', 'Côn Đảo', 'Chữ S'
           ]
         }
       ];
@@ -769,9 +806,10 @@
       }
 
       /* =========================================================================
-         3. UI, 6-MODE SELECTOR & PURE MP3 AUDIO PLAYER
+         3. DOM REFERENCES, 8-MODE SELECTOR & PURE MP3 AUDIO PLAYER
          ========================================================================= */
       const welcomeModal = document.getElementById('welcome-modal');
+      const welcomeForm = document.getElementById('welcome-form');
       const nameInput = document.getElementById('user-name-input');
       const btnOpenCard = document.getElementById('btn-open-card');
       const topUI = document.getElementById('top-ui');
@@ -793,32 +831,39 @@
       let animTime = 0;
       let currentModeId = 'classic';
 
-      // Insert 6 Mode Pills before Replay/Rename buttons
+      // Build 8 Mode Pills
       const modeButtons = new Map();
-      TREE_MODES.forEach((m) => {
-        const btn = document.createElement('button');
-        btn.className = 'mode-pill' + (m.id === currentModeId ? ' active' : '');
-        btn.textContent = m.label;
-        btn.style.setProperty('--pill-accent', m.accent);
-        btn.style.setProperty('--pill-glow', m.glow);
-        btn.addEventListener('click', () => triggerBlizzardSwitch(m.id));
-        topUI.insertBefore(btn, btnReplay);
-        modeButtons.set(m.id, btn);
-      });
+      if (topUI && btnReplay) {
+        TREE_MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-pill' + (m.id === currentModeId ? ' active' : '');
+          btn.textContent = m.label;
+          btn.style.setProperty('--pill-accent', m.accent);
+          btn.style.setProperty('--pill-glow', m.glow);
+          btn.addEventListener('click', function () {
+            triggerBlizzardSwitch(m.id);
+          });
+          topUI.insertBefore(btn, btnReplay);
+          modeButtons.set(m.id, btn);
+        });
+      }
 
       function updateModeButtonsUI() {
-        modeButtons.forEach((btn, id) => {
+        modeButtons.forEach(function (btn, id) {
           btn.classList.toggle('active', id === currentModeId);
         });
       }
 
-      // Pure HTML5 MP3 Player (No Web Audio fallback)
-      PLAYLIST.forEach((track, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = track.title;
-        trackSelect.appendChild(opt);
-      });
+      // Pure HTML5 MP3 Player
+      if (trackSelect) {
+        PLAYLIST.forEach(function (track, idx) {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = track.title;
+          trackSelect.appendChild(opt);
+        });
+      }
 
       const audioEl = new Audio();
       audioEl.preload = 'metadata';
@@ -826,6 +871,7 @@
       let isPlaying = false;
 
       function setMusicStatus(msg) {
+        if (!musicStatus) return;
         if (msg) {
           musicStatus.textContent = msg;
           musicStatus.classList.add('show');
@@ -835,183 +881,213 @@
       }
 
       function updatePlayButtonUI() {
-        btnPlay.textContent = isPlaying ? '⏸' : '▶';
-        btnPlay.classList.toggle('playing', isPlaying);
-        trackSelect.value = String(currentTrackIdx);
+        if (btnPlay) {
+          btnPlay.textContent = isPlaying ? '⏸' : '▶';
+          btnPlay.classList.toggle('playing', isPlaying);
+        }
+        if (trackSelect) {
+          trackSelect.value = String(currentTrackIdx);
+        }
       }
 
       function playTrack(idx) {
         currentTrackIdx = (idx + PLAYLIST.length) % PLAYLIST.length;
         setMusicStatus('');
-        audioEl.src = PLAYLIST[currentTrackIdx].src;
-        isPlaying = true;
-        updatePlayButtonUI();
-
-        const p = audioEl.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            isPlaying = false;
-            updatePlayButtonUI();
-            setMusicStatus('Chưa tìm thấy file MP3');
-          });
+        try {
+          audioEl.src = PLAYLIST[currentTrackIdx].src;
+          isPlaying = true;
+          updatePlayButtonUI();
+          const p = audioEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              isPlaying = false;
+              updatePlayButtonUI();
+              setMusicStatus('Chưa tìm thấy file MP3');
+            });
+          }
+        } catch (err) {
+          isPlaying = false;
+          updatePlayButtonUI();
+          setMusicStatus('Chưa tìm thấy file MP3');
         }
       }
 
-      audioEl.addEventListener('error', () => {
+      audioEl.addEventListener('error', function () {
         isPlaying = false;
         updatePlayButtonUI();
         setMusicStatus('Chưa tìm thấy file MP3');
       });
 
-      audioEl.addEventListener('ended', () => {
+      audioEl.addEventListener('ended', function () {
         if (isPlaying) playTrack(currentTrackIdx + 1);
       });
 
-      btnPlay.addEventListener('click', () => {
-        if (isPlaying) {
-          isPlaying = false;
-          audioEl.pause();
-          updatePlayButtonUI();
-        } else {
-          playTrack(currentTrackIdx);
-        }
-      });
-
-      btnPrev.addEventListener('click', () => playTrack(currentTrackIdx - 1));
-      btnNext.addEventListener('click', () => playTrack(currentTrackIdx + 1));
-      trackSelect.addEventListener('change', (e) => playTrack(Number(e.target.value)));
+      if (btnPlay) {
+        btnPlay.addEventListener('click', function () {
+          if (isPlaying) {
+            isPlaying = false;
+            try { audioEl.pause(); } catch (e) {}
+            updatePlayButtonUI();
+          } else {
+            playTrack(currentTrackIdx);
+          }
+        });
+      }
+      if (btnPrev) btnPrev.addEventListener('click', function () { playTrack(currentTrackIdx - 1); });
+      if (btnNext) btnNext.addEventListener('click', function () { playTrack(currentTrackIdx + 1); });
+      if (trackSelect) {
+        trackSelect.addEventListener('change', function (e) {
+          playTrack(Number(e.target.value));
+        });
+      }
 
       /* =========================================================================
-         4. MACOS CODE EDITOR GREETING TYPEWRITER (10 WISHES)
+         4. MACOS CODE EDITOR GREETING TYPEWRITER (10 SAFE ARRAY-BASED WISHES)
          ========================================================================= */
-      const WISH_TEMPLATES = [
-        // Lời chúc 1
-        (name) => `giángSinh.gửi("Một lời chúc đến ${name}");
+      function getWishLines(idx, name) {
+        const n = name || 'bạn';
+        const wishes = [
+          // 1
+          [
+            'giángSinh.gửi("Một lời chúc đến ' + n + '");',
+            '',
+            'tráiTim.mong("Bạn luôn bình an,',
+            'mọi muộn phiền đều hóa thành mây khói,',
+            'mọi khó khăn đều có lối để vượt qua,',
+            'mọi ước mơ đều tìm được ngày thành hiện thực.");',
+            '',
+            'vũTrụ.hồiĐáp("Những điều tốt đẹp nhất");'
+          ],
+          // 2
+          [
+            'thờiGian.tiếpTục("Trôi về phía trước");',
+            '',
+            'mongBạn("Không còn phải tiếc nuối những điều đã qua,',
+            'không còn phải bận lòng về những người đã rời đi,',
+            'không còn phải che giấu những nỗi buồn trong lòng.");',
+            '',
+            'chúcBạn("Có đủ dũng khí để theo đuổi ước mơ,',
+            'đủ kiên nhẫn để chờ đợi điều xứng đáng,',
+            'đủ may mắn để gặp những người tử tế,',
+            'và đủ bình yên để yêu lấy cuộc sống này.");',
+            '',
+            'giángSinh.kếtThúc("Nhưng những điều tốt đẹp thì không.");'
+          ],
+          // 3
+          [
+            'nếu (cuộcĐời.quáKhóKhăn()) {',
+            '    hãyTin("Rồi mọi chuyện sẽ ổn thôi");',
+            '    hãyChờ("Bình minh sau những ngày giông bão");',
+            '    đừngQuên("Bạn luôn xứng đáng với hạnh phúc");',
+            '}',
+            '',
+            'mongRằng("Những điều tốt đẹp sẽ tìm đến ' + n + ',",',
+            '"ngay cả trong những ngày bạn không mong đợi.");'
+          ],
+          // 4
+          [
+            'mùaĐông.ghéThăm("Mang theo chút gió lạnh");',
+            '',
+            'nhưng (tráiTim.của("' + n + '")) {',
+            '    hãyGiữ("Ngọn lửa ấm áp và dịu dàng nhất");',
+            '    đừngNgại("Mỉm cười với những điều nhỏ bé quanh mình");',
+            '}',
+            '',
+            'giángSinh.nhắnNhủ("Chúc bạn một mùa Noel thật an lành và ấm áp.");'
+          ],
+          // 5
+          [
+            'ánhSao.chiếuSáng("Giữa bầu trời đêm tháng Mười Hai");',
+            '',
+            'khi (bạn.cảmThấyMệtMỏi()) {',
+            '    hãyNghỉNgơi("Một chút thôi cũng không sao cả");',
+            '    trảVề("Một phiên bản nhẹ nhàng và bình yên hơn của chính mình");',
+            '}',
+            '',
+            'mongBạn("Luôn được yêu thương theo cách chân thành nhất.");'
+          ],
+          // 6
+          [
+            'tươngLai.mởRa("Những trang sách mới tinh khôi");',
+            '',
+            'chúc("' + n + '", "Mỗi ngày thức dậy đều có lý do để vui,',
+            'mỗi bước chân đi đều gặp người đồng hành tử tế,',
+            'mỗi nỗ lực thầm lặng đều nở hoa rực rỡ.");',
+            '',
+            'vũTrụ.ghiNhận("Mọi cố gắng của bạn đều xứng đáng.");'
+          ],
+          // 7
+          [
+            'thanhXuân.lưuGiữ("Những kỷ niệm đẹp nhất của tuổi trẻ");',
+            '',
+            'mongRằng("Dù thế giới ngoài kia có vội vã đến đâu,',
+            'bạn vẫn giữ được sự trong trẻo trong ánh mắt,',
+            'và niềm tin vào những điều tử tế trên đời.");',
+            '',
+            'nụCười.luônỞLại("Trên môi bạn hôm nay và cả mai sau.");'
+          ],
+          // 8
+          [
+            'đêmNoel.lắngNghe("Những điều ước chưa kịp nói thành lời");',
+            '',
+            'nếu (ướcMơ.cònXaVời()) {',
+            '    hãyBướcTiếp("Từng bước nhỏ cũng là đang tiến gần hơn");',
+            '    hãyTin("Phép màu vẫn luôn âm thầm diễn ra");',
+            '}',
+            '',
+            'ôngGiàNoel.gửiTặng("Bình an, sức khỏe và thật nhiều niềm vui.");'
+          ],
+          // 9
+          [
+            'nămMới.đangĐến("Rất gần sau mùa Giáng sinh này");',
+            '',
+            'chúcBạn("' + n + ' sẽ khép lại năm cũ thật nhẹ lòng,',
+            'gói ghém những bài học quý giá mang theo,',
+            'và đón chào chặng đường mới với thật nhiều may mắn.");',
+            '',
+            'hạnhPhúc.kíchHoạt("Chế độ luôn đồng hành cùng bạn.");'
+          ],
+          // 10
+          [
+            'nụCười.luônỞLại("Ngay cả khi mùa đông qua đi");',
+            '',
+            'tráiTim.gửiGắm("Cảm ơn ' + n + ' vì đã luôn kiên cường suốt thời gian qua,',
+            'cảm ơn vì đã không bỏ cuộc giữa những ngày chông chênh.");',
+            '',
+            'giángSinh.chúcMừng("Merry Christmas — Mọi điều dịu dàng nhất thuộc về bạn!");'
+          ]
+        ];
+        return wishes[((idx % wishes.length) + wishes.length) % wishes.length];
+      }
 
-tráiTim.mong("Bạn luôn bình an,
-mọi muộn phiền đều hóa thành mây khói,
-mọi khó khăn đều có lối để vượt qua,
-mọi ước mơ đều tìm được ngày thành hiện thực.");
+      const WISH_TOTAL = 10;
+      const CODE_KEYWORDS = {
+        'nếu': true, 'nhưng': true, 'khi': true, 'trảVề': true,
+        'hãyTin': true, 'hãyChờ': true, 'hãyGiữ': true,
+        'hãyNghỉNgơi': true, 'hãyBướcTiếp': true, 'đừngQuên': true,
+        'đừngNgại': true, 'mongRằng': true, 'mongBạn': true,
+        'chúcBạn': true, 'chúc': true
+      };
 
-vũTrụ.hồiĐáp("Những điều tốt đẹp nhất");`,
+      function isPuncOrSpace(ch) {
+        return ' \t.,;(){}[]+-*/=:"\'!?'.indexOf(ch) !== -1;
+      }
 
-        // Lời chúc 2
-        () => `thờiGian.tiếpTục("Trôi về phía trước");
-
-mongBạn("Không còn phải tiếc nuối những điều đã qua,
-không còn phải bận lòng về những người đã rời đi,
-không còn phải che giấu những nỗi buồn trong lòng.");
-
-chúcBạn("Có đủ dũng khí để theo đuổi ước mơ,
-đủ kiên nhẫn để chờ đợi điều xứng đáng,
-đủ may mắn để gặp những người tử tế,
-và đủ bình yên để yêu lấy cuộc sống này.");
-
-giángSinh.kếtThúc("Nhưng những điều tốt đẹp thì không.");`,
-
-        // Lời chúc 3
-        () => `nếu (cuộcĐời.quáKhóKhăn()) {
-    hãyTin("Rồi mọi chuyện sẽ ổn thôi");
-    hãyChờ("Bình minh sau những ngày giông bão");
-    đừngQuên("Bạn luôn xứng đáng với hạnh phúc");
-}
-
-mongRằng("Những điều tốt đẹp sẽ tìm đến bạn,
-ngay cả trong những ngày bạn không mong đợi.");`,
-
-        // Lời chúc 4
-        (name) => `mùaĐông.ghéThăm("Mang theo chút gió lạnh");
-
-nhưng (tráiTim.của("${name}")) {
-    hãyGiữ("Ngọn lửa ấm áp và dịu dàng nhất");
-    đừngNgại("Mỉm cười với những điều nhỏ bé quanh mình");
-}
-
-giángSinh.nhắnNhủ("Chúc bạn một mùa Noel thật an lành và ấm áp.");`,
-
-        // Lời chúc 5
-        () => `ánhSao.chiếuSáng("Giữa bầu trời đêm tháng Mười Hai");
-
-khi (bạn.cảmThấyMệtMỏi()) {
-    hãyNghỉNgơi("Một chút thôi cũng không sao cả");
-    trảVề("Một phiên bản nhẹ nhàng và bình yên hơn của chính mình");
-}
-
-mongBạn("Luôn được yêu thương theo cách chân thành nhất.");`,
-
-        // Lời chúc 6
-        (name) => `tươngLai.mởRa("Những trang sách mới tinh khôi");
-
-chúc("${name}", "Mỗi ngày thức dậy đều có lý do để vui,
-mỗi bước chân đi đều gặp người đồng hành tử tế,
-mỗi nỗ lực thầm lặng đều nở hoa rực rỡ.");
-
-vũTrụ.ghiNhận("Mọi cố gắng của bạn đều xứng đáng.");`,
-
-        // Lời chúc 7
-        () => `thanhXuân.lưuGiữ("Những kỷ niệm đẹp nhất của tuổi trẻ");
-
-mongRằng("Dù thế giới ngoài kia có vội vã đến đâu,
-bạn vẫn giữ được sự trong trẻo trong ánh mắt,
-và niềm tin vào những điều tử tế trên đời.");
-
-nụCười.luônỞLại("Trên môi bạn hôm nay và cả mai sau.");`,
-
-        // Lời chúc 8
-        () => `đêmNoel.lắngNghe("Những điều ước chưa kịp nói thành lời");
-
-nếu (ướcMơ.cònXaVời()) {
-    hãyBướcTiếp("Từng bước nhỏ cũng là đang tiến gần hơn");
-    hãyTin("Phép màu vẫn luôn âm thầm diễn ra");
-}
-
-ôngGiàNoel.gửiTặng("Bình an, sức khỏe và thật nhiều niềm vui.");`,
-
-        // Lời chúc 9
-        (name) => `nămMới.đangĐến("Rất gần sau mùa Giáng sinh này");
-
-chúcBạn("${name} sẽ khép lại năm cũ thật nhẹ lòng,
-gói ghém những bài học quý giá mang theo,
-và đón chào chặng đường mới với thật nhiều may mắn.");
-
-hạnhPhúc.kíchHoạt("Chế độ luôn đồng hành cùng bạn.");`,
-
-        // Lời chúc 10
-        () => `nụCười.luônỞLại("Ngay cả khi mùa đông qua đi");
-
-tráiTim.gửiGắm("Cảm ơn bạn vì đã luôn kiên cường suốt thời gian qua,
-cảm ơn vì đã không bỏ cuộc giữa những ngày chông chênh.");
-
-giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhất thuộc về bạn!");`
-      ];
-
-      const CODE_KEYWORDS = new Set([
-        'nếu', 'nhưng', 'khi', 'trảVề', 'hãy', 'hãyTin', 'hãyChờ',
-        'hãyGiữ', 'hãyNghỉNgơi', 'hãyBướcTiếp', 'đừngQuên', 'đừngNgại',
-        'mongRằng', 'mongBạn', 'chúcBạn', 'chúc'
-      ]);
-
-      let currentWishIdx = Math.floor(Math.random() * WISH_TEMPLATES.length);
-      let codeSegments = [];
-      let totalCodeChars = 0;
-      let typedChars = 0;
-      let codePauseTimer = 0;
-      let codeCharAccum = 0;
-
-      function tokenizeWish(rawText) {
-        const rawLines = rawText.split('\n');
+      // Safe character-by-character syntax highlighter (no regex lookbehind / no \p{L})
+      function tokenizeWishLines(rawLines) {
         const result = [];
         let inString = false;
 
         for (let li = 0; li < rawLines.length; li++) {
           const line = rawLines[li];
-          if (line.length === 0) {
+          if (!line) {
             result.push([]);
             continue;
           }
           const segs = [];
           let i = 0;
           while (i < line.length) {
+            const ch = line.charAt(i);
             if (inString) {
               const closeIdx = line.indexOf('"', i);
               if (closeIdx === -1) {
@@ -1022,7 +1098,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
                 i = closeIdx + 1;
                 inString = false;
               }
-            } else if (line[i] === '"') {
+            } else if (ch === '"') {
               const closeIdx = line.indexOf('"', i + 1);
               if (closeIdx === -1) {
                 segs.push({ cls: 'tok-str', text: line.slice(i) });
@@ -1032,21 +1108,21 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
                 segs.push({ cls: 'tok-str', text: line.slice(i, closeIdx + 1) });
                 i = closeIdx + 1;
               }
+            } else if (isPuncOrSpace(ch)) {
+              segs.push({ cls: 'tok-punc', text: ch });
+              i += 1;
             } else {
-              const rest = line.slice(i);
-              const wordMatch = rest.match(/^[\p{L}\p{N}_]+/u);
-              if (wordMatch) {
-                const word = wordMatch[0];
-                const afterChar = line[i + word.length];
-                let cls = 'tok-obj';
-                if (CODE_KEYWORDS.has(word)) cls = 'tok-kw';
-                else if (afterChar === '(') cls = 'tok-fn';
-                segs.push({ cls, text: word });
-                i += word.length;
-              } else {
-                segs.push({ cls: 'tok-punc', text: line[i] });
-                i += 1;
+              let j = i + 1;
+              while (j < line.length && !isPuncOrSpace(line.charAt(j))) {
+                j += 1;
               }
+              const word = line.slice(i, j);
+              const nextChar = j < line.length ? line.charAt(j) : '';
+              let cls = 'tok-obj';
+              if (CODE_KEYWORDS[word]) cls = 'tok-kw';
+              else if (nextChar === '(') cls = 'tok-fn';
+              segs.push({ cls: cls, text: word });
+              i = j;
             }
           }
           result.push(segs);
@@ -1054,31 +1130,38 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         return result;
       }
 
+      let currentWishIdx = Math.floor(Math.random() * WISH_TOTAL);
+      let codeSegments = [];
+      let totalCodeChars = 0;
+      let typedChars = 0;
+      let codePauseTimer = 0;
+      let codeCharAccum = 0;
+
       function pickNewWishIndex(avoidIdx) {
-        if (WISH_TEMPLATES.length <= 1) return 0;
         let next = avoidIdx;
         while (next === avoidIdx) {
-          next = Math.floor(Math.random() * WISH_TEMPLATES.length);
+          next = Math.floor(Math.random() * WISH_TOTAL);
         }
         return next;
       }
 
       function buildGreetingSegments(wishIdx) {
         if (typeof wishIdx === 'number') {
-          currentWishIdx = (wishIdx + WISH_TEMPLATES.length) % WISH_TEMPLATES.length;
+          currentWishIdx = ((wishIdx % WISH_TOTAL) + WISH_TOTAL) % WISH_TOTAL;
         }
-        const recipient = userName ? userName : 'bạn';
-        const rawText = WISH_TEMPLATES[currentWishIdx](recipient);
-        codeSegments = tokenizeWish(rawText);
+        const rawLines = getWishLines(currentWishIdx, userName);
+        codeSegments = tokenizeWishLines(rawLines);
         if (wishBadge) {
-          wishBadge.textContent = `Wish ${currentWishIdx + 1}/${WISH_TEMPLATES.length}`;
+          wishBadge.textContent = 'Wish ' + (currentWishIdx + 1) + '/' + WISH_TOTAL;
         }
-
         totalCodeChars = 0;
-        codeSegments.forEach((segs) => {
-          segs.forEach((s) => { totalCodeChars += s.text.length; });
-          totalCodeChars += 1; // newline
-        });
+        for (let i = 0; i < codeSegments.length; i++) {
+          const segs = codeSegments[i];
+          for (let j = 0; j < segs.length; j++) {
+            totalCodeChars += segs[j].text.length;
+          }
+          totalCodeChars += 1;
+        }
         typedChars = 0;
         codePauseTimer = 0;
         codeCharAccum = 0;
@@ -1086,6 +1169,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       }
 
       function renderCodeEditor() {
+        if (!codeBody) return;
         let remaining = typedChars;
         let html = '';
         let cursorPlaced = false;
@@ -1116,7 +1200,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-              lineHtml += `<span class="${s.cls}">${slice}</span>`;
+              lineHtml += '<span class="' + s.cls + '">' + slice + '</span>';
               remaining -= take;
               if (take < s.text.length) {
                 lineHasCursor = true;
@@ -1125,7 +1209,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
               }
             }
             if (remaining > 0) {
-              remaining -= 1; // newline
+              remaining -= 1;
             } else if (!cursorPlaced) {
               lineHasCursor = true;
               cursorPlaced = true;
@@ -1133,7 +1217,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           }
 
           const cursorHtml = lineHasCursor ? '<span class="code-cursor"></span>' : '';
-          html += `<div class="code-line"><span class="line-num">${i + 1}</span><span class="line-content">${lineHtml}${cursorHtml}</span></div>`;
+          html += '<div class="code-line"><span class="line-num">' + (i + 1) + '</span><span class="line-content">' + lineHtml + cursorHtml + '</span></div>';
           if (cursorPlaced) break;
         }
 
@@ -1148,141 +1232,88 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         buildGreetingSegments(pickNewWishIndex(currentWishIdx));
       }
 
-      btnNextWish.addEventListener('click', (e) => {
-        e.stopPropagation();
-        switchToNextWish();
-      });
-
-      codeWindow.addEventListener('click', () => {
-        switchToNextWish();
-      });
-        typedChars = 0;
-        codePauseTimer = 0;
-        codeCharAccum = 0;
-        renderCodeEditor();
+      if (btnNextWish) {
+        btnNextWish.addEventListener('click', function (e) {
+          e.stopPropagation();
+          switchToNextWish();
+        });
+      }
+      if (codeWindow) {
+        codeWindow.addEventListener('click', function () {
+          switchToNextWish();
+        });
       }
 
-      function renderCodeEditor() {
-        let remaining = typedChars;
-        let html = '';
-        let cursorPlaced = false;
-
-        for (let i = 0; i < codeSegments.length; i++) {
-          const segs = codeSegments[i];
-          let lineHtml = '';
-          let lineHasCursor = false;
-
-          if (segs.length === 0) {
-            if (remaining === 0 && !cursorPlaced) {
-              lineHasCursor = true;
-              cursorPlaced = true;
-            }
-            if (remaining > 0) remaining -= 1;
-          } else {
-            for (let j = 0; j < segs.length; j++) {
-              const s = segs[j];
-              if (remaining <= 0) {
-                if (!cursorPlaced) {
-                  lineHasCursor = true;
-                  cursorPlaced = true;
-                }
-                break;
-              }
-              const take = Math.min(remaining, s.text.length);
-              const slice = s.text.slice(0, take)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-              lineHtml += `<span class="${s.cls}">${slice}</span>`;
-              remaining -= take;
-              if (take < s.text.length) {
-                lineHasCursor = true;
-                cursorPlaced = true;
-                break;
-              }
-            }
-            if (remaining > 0) {
-              remaining -= 1; // newline
-            } else if (!cursorPlaced) {
-              lineHasCursor = true;
-              cursorPlaced = true;
-            }
-          }
-
-          const cursorHtml = lineHasCursor ? '<span class="code-cursor"></span>' : '';
-          html += `<div class="code-line"><span class="line-num">${i + 1}</span><span class="line-content">${lineHtml}${cursorHtml}</span></div>`;
-          if (cursorPlaced) break;
-        }
-
-        if (!cursorPlaced) {
-          // Finished typing: keep cursor at end of last line
-          html = html.replace(/<\/span><\/div>$/, '<span class="code-cursor"></span></span></div>');
-        }
-        codeBody.innerHTML = html;
-      }
-
-      codeWindow.addEventListener('click', () => {
-        typedChars = 0;
-        codePauseTimer = 0;
-        codeCharAccum = 0;
-        renderCodeEditor();
-      });
-
-      // Check URL ?to=Name
+      /* =========================================================================
+         5. MODAL OPEN / RENAME / REPLAY HANDLERS (GUARANTEED ON iOS SAFARI)
+         ========================================================================= */
       let autoStartFromUrl = false;
       try {
         const params = new URLSearchParams(window.location.search);
         const toParam = params.get('to');
         if (toParam && toParam.trim()) {
           userName = toParam.trim().slice(0, 24);
-          nameInput.value = userName;
+          if (nameInput) nameInput.value = userName;
           autoStartFromUrl = true;
         }
-      } catch (e) {
-        // Ignore URL errors
-      }
+      } catch (e) {}
 
       function openCardExperience(restartTimeline) {
-        userName = nameInput.value.trim().slice(0, 24);
-        welcomeModal.classList.add('hidden');
-        topUI.classList.add('visible');
-        codeWindow.classList.add('visible');
-        musicBar.classList.add('visible');
-        buildGreetingSegments();
+        if (nameInput) {
+          userName = nameInput.value.trim().slice(0, 24);
+          nameInput.blur();
+        }
+        if (welcomeModal) welcomeModal.classList.add('hidden');
+        if (topUI) topUI.classList.add('visible');
+        if (codeWindow) codeWindow.classList.add('visible');
+        if (musicBar) musicBar.classList.add('visible');
+        buildGreetingSegments(currentWishIdx);
         if (restartTimeline || !hasStarted) {
           animTime = 0;
           hasStarted = true;
         }
       }
 
-      btnOpenCard.addEventListener('click', () => openCardExperience(true));
-      nameInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') openCardExperience(true);
-      });
-
-      btnReplay.addEventListener('click', () => {
-        animTime = 0;
-        hasStarted = true;
-        buildGreetingSegments();
-      });
-
-      function openRenameModal() {
-        nameInput.value = userName;
-        welcomeModal.classList.remove('hidden');
-        setTimeout(() => nameInput.focus(), 100);
+      if (welcomeForm) {
+        welcomeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          openCardExperience(true);
+        });
+      }
+      if (btnOpenCard) {
+        btnOpenCard.addEventListener('click', function (e) {
+          e.preventDefault();
+          openCardExperience(true);
+        });
+      }
+      if (btnReplay) {
+        btnReplay.addEventListener('click', function () {
+          animTime = 0;
+          hasStarted = true;
+          buildGreetingSegments(currentWishIdx);
+        });
       }
 
-      btnRename.addEventListener('click', openRenameModal);
+      function openRenameModal() {
+        if (nameInput) nameInput.value = userName;
+        if (welcomeModal) welcomeModal.classList.remove('hidden');
+        setTimeout(function () {
+          if (nameInput) nameInput.focus();
+        }, 100);
+      }
+
+      if (btnRename) btnRename.addEventListener('click', openRenameModal);
 
       /* =========================================================================
-         5. FULLSCREEN BLIZZARD TRANSITION ENGINE
+         6. FULLSCREEN BLIZZARD TRANSITION ENGINE
          ========================================================================= */
       const blizzCanvas = document.getElementById('blizzard-canvas');
-      const bctx = blizzCanvas.getContext('2d');
+      const bctx = blizzCanvas ? blizzCanvas.getContext('2d') : null;
       let blizzW = window.innerWidth;
       let blizzH = window.innerHeight;
 
       function resizeBlizzard() {
+        if (!blizzCanvas || !bctx) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         blizzW = window.innerWidth;
         blizzH = window.innerHeight;
@@ -1299,14 +1330,16 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         duration: 1.1,
         swapped: false,
         targetModeId: 'classic',
-        particles: Array.from({ length: 260 }, () => ({
-          x: Math.random(),
-          y: Math.random(),
-          len: 28 + Math.random() * 88,
-          speed: 1.3 + Math.random() * 1.6,
-          size: 1.4 + Math.random() * 3.0,
-          alpha: 0.5 + Math.random() * 0.5
-        }))
+        particles: Array.from({ length: 240 }, function () {
+          return {
+            x: Math.random(),
+            y: Math.random(),
+            len: 28 + Math.random() * 88,
+            speed: 1.3 + Math.random() * 1.6,
+            size: 1.4 + Math.random() * 3.0,
+            alpha: 0.5 + Math.random() * 0.5
+          };
+        })
       };
 
       function triggerBlizzardSwitch(targetId) {
@@ -1319,26 +1352,26 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       }
 
       /* =========================================================================
-         6. UNIFIED 3D POINT-CLOUD ENGINE FOR ALL 6 TREE MODES + LEDS + ORNAMENTS
+         7. UNIFIED 3D POINT-CLOUD ENGINE FOR ALL 8 TREE MODES + LEDS + ORNAMENTS
          ========================================================================= */
       const rng = mulberry32(2412);
 
-      // Coordinates in stage space (720 x 880)
       const TREE_CX = STAGE_W * 0.5;
       const TREE_TOP_Y = 175;
       const TREE_BOT_Y = 718;
       const hLevels = [0.0, 0.16, 0.25, 0.30, 0.46, 0.51, 0.70, 0.75, 0.93, 1.0];
       const rLevels = [16,  62,   98,   78,   148,  128,  214,  188,  264,  248];
 
-      // 6A. Snowfall & Ground Dots
       const snowGlyphs = ['.', '.', '+', '*', '*', '+', '.', '.', '*'];
-      const snowflakes = Array.from({ length: 220 }, () => ({
-        x: rng(),
-        y: rng(),
-        phase: rng() * TAU,
-        speed: rng(),
-        ch: snowGlyphs[Math.floor(rng() * snowGlyphs.length)]
-      }));
+      const snowflakes = Array.from({ length: 220 }, function () {
+        return {
+          x: rng(),
+          y: rng(),
+          phase: rng() * TAU,
+          speed: rng(),
+          ch: snowGlyphs[Math.floor(rng() * snowGlyphs.length)]
+        };
+      });
 
       const groundDots = [];
       for (let i = 0; i < 650; i++) {
@@ -1349,12 +1382,12 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         });
       }
 
-      // 6B. Mode 1: Classic 3D ASCII Pine Leaf Cloud (~1,550 dense multi-tiered points)
+      // Mode 1: Classic 3D ASCII Pine Leaf Cloud
       const classicChars = ['v', 'x', 'V', 'X', 'W', '%', '&', '*', '+', '#'];
       const classicLeaves = [];
       const CLASSIC_RINGS = 36;
       for (let tier = 0; tier < CLASSIC_RINGS; tier++) {
-        const u = tier / (CLASSIC_RINGS - 1); // 0 = top, 1 = bottom
+        const u = tier / (CLASSIC_RINGS - 1);
         const baseY = lerp(TREE_TOP_Y, TREE_BOT_Y, u);
         const baseR = interp(u, hLevels, rLevels);
         const count = Math.max(8, Math.round(8 + u * 64));
@@ -1365,16 +1398,16 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           const born = TIMELINE.foliageStart + (1 - u) * (TIMELINE.foliageEnd - TIMELINE.foliageStart - 0.3)
             + (rng() - 0.5) * 0.18;
           classicLeaves.push({
-            a, r, y, born,
+            a: a, r: r, y: y, born: born,
             ch: classicChars[Math.floor(rng() * classicChars.length)],
             tint: 0.62 + rng() * 0.52
           });
         }
       }
 
-      // 6C. Modes 2-6: 5 Independent Subject Token Clouds
+      // Modes 2-8: 7 Subject Token Clouds
       const subjectClouds = new Map();
-      TREE_MODES.forEach((mode) => {
+      TREE_MODES.forEach(function (mode) {
         if (!mode.tokens) return;
         const nodes = [];
         let idx = 0;
@@ -1390,48 +1423,49 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
             const color = mode.palette[idx % mode.palette.length];
             idx++;
             const born = TIMELINE.foliageStart + (1 - u) * (TIMELINE.foliageEnd - TIMELINE.foliageStart - 0.3);
-            nodes.push({ a, r, y, text, color, born });
+            nodes.push({ a: a, r: r, y: y, text: text, color: color, born: born });
           }
         }
         subjectClouds.set(mode.id, nodes);
       });
 
-      // 6D. Continuous 4-Loop 3D Spiral LED Strand (Stage 2)
+      // Spiral LED Strand
       const LED_COUNT = 260;
       const ledPoints = [];
       for (let i = 0; i < LED_COUNT; i++) {
-        const u = i / (LED_COUNT - 1); // 0 = bottom, 1 = top
+        const u = i / (LED_COUNT - 1);
         const wire = u * 4.0 * TAU;
         const y = lerp(TREE_BOT_Y - 12, TREE_TOP_Y + 8, u) + 5 * Math.sin(3 * wire);
         const r = interp(1 - u, hLevels, rLevels) + 10;
         const born = lerp(TIMELINE.ledStart, TIMELINE.ledEnd - 0.1, u);
         ledPoints.push({
-          wire, y, r, born,
+          wire: wire, y: y, r: r, born: born,
           lag: rng() * TAU,
           isBulb: i % 5 === 0,
           idx: i
         });
       }
 
-      // 6E. Colorful 3D Ornaments / Baubles (Stage 3a)
+      // Colorful 3D Ornaments
       const ORNAMENT_COLORS = [
-        [255, 42, 80],   // Ruby Red
-        [255, 204, 64],  // Gold
-        [155, 232, 255]  // Ice Blue
+        [255, 42, 80],
+        [255, 204, 64],
+        [155, 232, 255]
       ];
       const baubles = [];
-      [[0.16, 4], [0.30, 6], [0.46, 8], [0.62, 10], [0.78, 12], [0.92, 14]].forEach(([u, count]) => {
+      [[0.16, 4], [0.30, 6], [0.46, 8], [0.62, 10], [0.78, 12], [0.92, 14]].forEach(function (pair) {
+        const u = pair[0];
+        const count = pair[1];
         for (let j = 0; j < count; j++) {
           const a = TAU * (j / count + u * 0.73);
           const y = lerp(TREE_TOP_Y, TREE_BOT_Y, u) + (rng() - 0.5) * 18;
           const r = interp(u, hLevels, rLevels) + 6;
           const colorIdx = Math.floor(rng() * ORNAMENT_COLORS.length);
           const born = lerp(TIMELINE.ornamentStart, TIMELINE.ornamentEnd - 0.15, 1 - u);
-          baubles.push({ a, r, y, colorIdx, born, size: u < 0.35 ? 5.5 : 7.0 });
+          baubles.push({ a: a, r: r, y: y, colorIdx: colorIdx, born: born, size: u < 0.35 ? 5.5 : 7.0 });
         }
       });
 
-      // 6F. Radiant ASCII Star Pattern (Stage 3b - LAST on tree)
       const STAR_PATTERN = [
         '        *        ',
         '       ***       ',
@@ -1446,7 +1480,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       ];
 
       /* =========================================================================
-         7. PIXEL-ART SPRITES: 3 CHRISTMAS CATS, SANTA CLAUS, GIFTS & TITLE
+         8. PIXEL-ART SPRITES: 3 CHRISTMAS CATS, SANTA CLAUS, GIFTS & TITLE
          ========================================================================= */
       function createCanvas(w, h) {
         const c = document.createElement('canvas');
@@ -1512,12 +1546,11 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         }
       }
 
-      // Pixel Heart
-      const heartSprite = (() => {
+      const heartSprite = (function () {
         const c = createCanvas(9, 8);
         const g = c.getContext('2d');
-        [2, 4, 9, 9, 7, 5, 3, 1].forEach((w, y) => {
-          if (y < 2) [2, 7].forEach((x) => pxRect(g, x - Math.floor(w / 2), y, w, 1, '#ff799a'));
+        [2, 4, 9, 9, 7, 5, 3, 1].forEach(function (w, y) {
+          if (y < 2) [2, 7].forEach(function (x) { pxRect(g, x - Math.floor(w / 2), y, w, 1, '#ff799a'); });
           else pxRect(g, 4 - Math.floor(w / 2), y, w, 1, '#ff466b');
         });
         pxRect(g, 2, 1, 1, 1, '#ffffff');
@@ -1525,7 +1558,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         return c;
       })();
 
-      // 3 Pixel Gift Boxes
       function buildGiftSprite(size, color, shade, ribbon) {
         const c = createCanvas(72, 72);
         const g = c.getContext('2d');
@@ -1540,7 +1572,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         pxRect(g, a - 5, y - 5, size + 10, 15, dark);
         pxRect(g, a - 3, y - 3, size + 6, 11, color);
         pxRect(g, cx - 5, y - 3, 10, bottom - y + 1, ribbon);
-        [-1, 1].forEach((s) => {
+        [-1, 1].forEach(function (s) {
           const p = cx + 9 * s;
           pxRect(g, p - 8, y - 14, 16, 12, dark);
           pxRect(g, p - 6, y - 12, 12, 8, ribbon);
@@ -1557,7 +1589,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         { sprite: buildGiftSprite(46, '#21b48b', '#107575', '#ffefae'), x: 412, y: 835, w: 46 }
       ];
 
-      // 3 Christmas Cats
       class ChristmasCat {
         constructor(style, flip, palette) {
           this.style = style;
@@ -1567,16 +1598,20 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         }
 
         getPose(blink, earTwitch, tailSwing, floating) {
-          const key = `${blink ? 1 : 0}_${earTwitch}_${tailSwing}_${floating ? 1 : 0}`;
+          const key = (blink ? '1' : '0') + '_' + earTwitch + '_' + tailSwing + '_' + (floating ? '1' : '0');
           if (this.cache.has(key)) return this.cache.get(key);
 
           const tile = createCanvas(48, 60);
           const g = tile.getContext('2d');
           const edge = '#221d38';
-          const { fur, shadow, stripe, outfit, outfitDark, trim } = this.palette;
+          const fur = this.palette.fur;
+          const shadow = this.palette.shadow;
+          const stripe = this.palette.stripe;
+          const outfit = this.palette.outfit;
+          const outfitDark = this.palette.outfitDark;
+          const trim = this.palette.trim;
           const pink = '#ffa4b8', rose = '#ff7b9c', gold = '#ffd052';
 
-          // Tail
           const tx = 35, ty = 46;
           const tipX = 43 + tailSwing, tipY = 33 - Math.abs(tailSwing);
           pxLine(g, tx, ty, tipX, tipY, edge);
@@ -1586,7 +1621,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxLine(g, tx, ty - 1, tipX, tipY, fur);
           pxEllipse(g, tipX, tipY, 2, 2, fur, edge);
 
-          // Body
           pxEllipse(g, 23, 46, 11, 10, shadow, edge);
           pxEllipse(g, 22, 45, 9, 8, fur, null);
 
@@ -1603,15 +1637,13 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
             pxRect(g, 14, 51, 18, 2, '#fffdf5');
           }
 
-          // Paws
-          [17, 29].forEach((px) => {
+          [17, 29].forEach(function (px) {
             const py = 54 + (floating ? 1 : 0);
             pxEllipse(g, px, py, 4, 3, shadow, edge);
             pxEllipse(g, px, py - 1, 3, 2, fur, null);
             pxRect(g, px - 1, py, 2, 1, pink);
           });
 
-          // Scarf & Bell
           pxRect(g, 13, 36, 20, 6, edge);
           pxRect(g, 14, 37, 18, 4, outfitDark);
           pxRect(g, 14, 37, 18, 2, outfit);
@@ -1621,13 +1653,11 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxEllipse(g, 22, 42, 2, 2, gold, outfitDark);
           pxRect(g, 21, 41, 1, 1, '#ffffff');
 
-          // Arms
-          [16, 29].forEach((ax) => {
+          [16, 29].forEach(function (ax) {
             if (floating) pxEllipse(g, ax + (ax < 20 ? -5 : 5), 41, 3, 4, fur, edge);
             else pxEllipse(g, ax, 46, 3, 3, fur, edge);
           });
 
-          // Pointy Cat Ears
           const hy = 28, et = earTwitch;
           pxTri(g, 11, hy - 5, 13 - et, hy - 16, 20, hy - 8, edge);
           pxTri(g, 12, hy - 6, 14 - et, hy - 14, 19, hy - 8, fur);
@@ -1636,7 +1666,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxTri(g, 26, hy - 8, 31 + et, hy - 14, 33, hy - 6, fur);
           pxTri(g, 28, hy - 8, 31 + et, hy - 12, 32, hy - 7, pink);
 
-          // Head & Face
           pxEllipse(g, 22, hy, 13, 10, shadow, edge);
           pxEllipse(g, 22, hy - 1, 11, 9, fur, null);
           if (stripe) {
@@ -1645,7 +1674,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
             pxRect(g, 25, hy - 8, 1, 3, stripe);
           }
 
-          [16, 28].forEach((ex) => {
+          [16, 28].forEach(function (ex) {
             if (blink) pxRect(g, ex - 2, hy, 4, 1, edge);
             else {
               pxEllipse(g, ex, hy, 2, 2, edge, null);
@@ -1664,7 +1693,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxRect(g, 20, hy + 3, 2, 1, edge);
           pxRect(g, 23, hy + 3, 2, 1, edge);
 
-          // Headwear
           if (this.style === 'santa') {
             pxTri(g, 14, hy - 8, 25, hy - 20, 35, hy - 9, edge);
             pxTri(g, 16, hy - 9, 25, hy - 18, 33, hy - 9, outfit);
@@ -1725,11 +1753,10 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         }
       ];
 
-      // Santa Claus
       class SantaClaus {
         constructor() { this.cache = new Map(); }
         getPose(wave, blink, bob) {
-          const key = `${wave}_${blink ? 1 : 0}_${bob}`;
+          const key = wave + '_' + (blink ? '1' : '0') + '_' + bob;
           if (this.cache.has(key)) return this.cache.get(key);
 
           const tile = createCanvas(68, 74);
@@ -1741,7 +1768,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxRect(g, 48, 35, 10, 6, '#d08b4a');
           pxRect(g, 47, 38, 11, 4, gold);
 
-          [23, 39].forEach((bx) => {
+          [23, 39].forEach(function (bx) {
             pxRect(g, bx, 59, 11, 10, wine);
             pxRect(g, bx - 2, 65, 15, 7, dark);
             pxRect(g, bx, 66, 9, 2, '#68526b');
@@ -1773,8 +1800,8 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           pxEllipse(g, 35, fy + 3, 16, 15, ice, dark);
           pxEllipse(g, 34, fy + 4, 14, 14, cream, null);
           pxEllipse(g, 34, fy - 2, 13, 10, skin, dark);
-          [25, 42].forEach((cx) => pxEllipse(g, cx, fy + 2, 3, 2, '#ff8f83', null));
-          [28, 39].forEach((ex) => {
+          [25, 42].forEach(function (cx) { pxEllipse(g, cx, fy + 2, 3, 2, '#ff8f83', null); });
+          [28, 39].forEach(function (ex) {
             pxRect(g, ex - 3, fy - 5, 6, 2, cream);
             if (blink) pxRect(g, ex - 1, fy, 3, 1, dark);
             else {
@@ -1784,7 +1811,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           });
           pxEllipse(g, 34, fy + 8, 4, 3, wine, dark);
           pxRect(g, 32, fy + 9, 5, 1, '#ff8086');
-          [28, 40].forEach((mx) => pxEllipse(g, mx, fy + 6, 6, 3, cream, ice));
+          [28, 40].forEach(function (mx) { pxEllipse(g, mx, fy + 6, 6, 3, cream, ice); });
           pxEllipse(g, 34, fy + 3, 3, 2, '#f48870', '#cf5250');
 
           const hy = 17 + bob;
@@ -1804,7 +1831,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       }
       const santa = new SantaClaus();
 
-      // 5x7 Pixel Title "MERRY CHRISTMAS"
       const PIXEL_LETTERS = {
         M: [17, 27, 21, 21, 17, 17, 17], E: [31, 16, 16, 30, 16, 16, 31],
         R: [30, 17, 17, 30, 20, 18, 17], Y: [17, 17, 10, 4, 4, 4, 4],
@@ -1816,13 +1842,15 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
 
       const titleTiles = [];
       let titleCursor = 0;
-      for (const ch of 'MERRY CHRISTMAS') {
+      const titleStr = 'MERRY CHRISTMAS';
+      for (let idx = 0; idx < titleStr.length; idx++) {
+        const ch = titleStr.charAt(idx);
         if (ch === ' ') { titleCursor += 24; continue; }
         const tile = createCanvas(40, 54);
         const g = tile.getContext('2d');
         const rows = PIXEL_LETTERS[ch];
-        [6, 3, 0].forEach((offset) => {
-          rows.forEach((bits, y) => {
+        [6, 3, 0].forEach(function (offset) {
+          rows.forEach(function (bits, y) {
             for (let x = 0; x < 5; x++) {
               if (bits & (16 >> x)) {
                 g.fillStyle = offset === 6 ? '#713022' : offset === 3 ? '#a94727' : TITLE_GRAD[y];
@@ -1831,13 +1859,13 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
             }
           });
         });
-        titleTiles.push({ offset: titleCursor, tile });
+        titleTiles.push({ offset: titleCursor, tile: tile });
         titleCursor += 40;
       }
       const titleMargin = Math.floor((STAGE_W - titleCursor + 10) / 2);
 
       /* =========================================================================
-         8. FROST-REVEAL & CANVAS ENGINE
+         9. FROST-REVEAL & CANVAS ENGINE
          ========================================================================= */
       const frostBuffer = createCanvas(160, 160);
       const frostCtx = frostBuffer.getContext('2d');
@@ -1910,11 +1938,12 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       }
 
       const canvas = document.getElementById('christmas-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = STAGE_W;
-      canvas.height = STAGE_H;
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      if (canvas) {
+        canvas.width = STAGE_W;
+        canvas.height = STAGE_H;
+      }
 
-      // Pointer drag-to-spin + tap Santa speech bubble
       let spinAngle = 0;
       let spinVel = 0;
       let isDragging = false;
@@ -1922,14 +1951,16 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       let lastX = 0;
       let bubbleBounds = null;
 
-      canvas.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        pointerMoved = false;
-        lastX = e.clientX;
-        spinVel = 0;
-      });
+      if (canvas) {
+        canvas.addEventListener('pointerdown', function (e) {
+          isDragging = true;
+          pointerMoved = false;
+          lastX = e.clientX;
+          spinVel = 0;
+        });
+      }
 
-      window.addEventListener('pointermove', (e) => {
+      window.addEventListener('pointermove', function (e) {
         if (!isDragging) return;
         const dx = e.clientX - lastX;
         if (Math.abs(dx) > 4) pointerMoved = true;
@@ -1939,8 +1970,8 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         spinVel = delta * 0.85;
       });
 
-      window.addEventListener('pointerup', (e) => {
-        if (isDragging && !pointerMoved && bubbleBounds) {
+      window.addEventListener('pointerup', function (e) {
+        if (isDragging && !pointerMoved && bubbleBounds && canvas) {
           const rect = canvas.getBoundingClientRect();
           const sx = ((e.clientX - rect.left) / rect.width) * STAGE_W;
           const sy = ((e.clientY - rect.top) / rect.height) * STAGE_H;
@@ -1952,13 +1983,27 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         isDragging = false;
       });
 
+      function drawRoundedRectPath(g, x, y, w, h, r) {
+        g.beginPath();
+        g.moveTo(x + r, y);
+        g.lineTo(x + w - r, y);
+        g.quadraticCurveTo(x + w, y, x + w, y + r);
+        g.lineTo(x + w, y + h - r);
+        g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        g.lineTo(x + r, y + h);
+        g.quadraticCurveTo(x, y + h, x, y + h - r);
+        g.lineTo(x, y + r);
+        g.quadraticCurveTo(x, y, x + r, y);
+        g.closePath();
+      }
+
       function drawSpeechBubble(g, t) {
         const age = t - TIMELINE.bubbleStart;
         if (age <= 0) { bubbleBounds = null; return; }
 
         const pop = smooth(age / 0.35);
         const bob = Math.sin(t * 2.8) * 3;
-        const text = `To ${userName || 'Bạn'}`;
+        const text = 'To ' + (userName || 'Bạn');
 
         g.save();
         g.font = '700 13px "Be Vietnam Pro", system-ui, sans-serif';
@@ -1974,15 +2019,13 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         g.globalAlpha = pop;
 
         g.fillStyle = 'rgba(10, 20, 36, 0.72)';
-        g.beginPath();
-        g.roundRect(-bw / 2 + 2, -bh / 2 + 4, bw, bh, 8);
+        drawRoundedRectPath(g, -bw / 2 + 2, -bh / 2 + 4, bw, bh, 8);
         g.fill();
 
         g.fillStyle = '#ffffff';
         g.strokeStyle = '#cbd5e1';
         g.lineWidth = 2;
-        g.beginPath();
-        g.roundRect(-bw / 2, -bh / 2, bw, bh, 8);
+        drawRoundedRectPath(g, -bw / 2, -bh / 2, bw, bh, 8);
         g.fill();
         g.stroke();
 
@@ -2005,34 +2048,36 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         const elapsed = t - TIMELINE.titleStart;
         if (elapsed <= 0) return;
 
-        titleTiles.forEach(({ offset, tile }, i) => {
+        titleTiles.forEach(function (item, i) {
           const age = elapsed - i * 0.135 - (i >= 5 ? 0.22 : 0);
           if (age <= 0) return;
 
           const y = 26 + Math.round(2.2 * Math.sin(t * 2.4 - i * 0.42));
-          const x = titleMargin + offset - 2;
+          const x = titleMargin + item.offset - 2;
 
           g.save();
           if (age < 0.72) {
             const p = smooth(age / 0.72);
-            const clipH = tile.height * p;
+            const clipH = item.tile.height * p;
             g.beginPath();
-            g.rect(x, y + tile.height - clipH, tile.width, clipH + 2);
+            g.rect(x, y + item.tile.height - clipH, item.tile.width, clipH + 2);
             g.clip();
             g.globalAlpha = smooth(age / 0.25);
             g.imageSmoothingEnabled = false;
-            g.drawImage(tile, x, y);
+            g.drawImage(item.tile, x, y);
             g.globalCompositeOperation = 'lighter';
-            g.fillStyle = `rgba(255, 200, 165, ${(1 - p) * 0.45})`;
-            g.fillRect(x, y + tile.height - clipH, tile.width, 12);
+            g.fillStyle = 'rgba(255, 200, 165, ' + ((1 - p) * 0.45).toFixed(2) + ')';
+            g.fillRect(x, y + item.tile.height - clipH, item.tile.width, 12);
           } else {
             g.imageSmoothingEnabled = false;
-            g.drawImage(tile, x, y);
+            g.drawImage(item.tile, x, y);
           }
           g.restore();
         });
 
-        [[30, 0], [690, 2.05]].forEach(([sx, delay]) => {
+        [[30, 0], [690, 2.05]].forEach(function (pair) {
+          const sx = pair[0];
+          const delay = pair[1];
           const f = smooth((elapsed - delay) / 0.45);
           const n = Math.round(f * (11 + 4 * Math.sin(4 * t)));
           if (n <= 0) return;
@@ -2047,7 +2092,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
       }
 
       /* =========================================================================
-         9. MAIN 60FPS RENDER LOOP
+         10. MAIN 60FPS RENDER LOOP
          ========================================================================= */
       let lastPerf = performance.now();
 
@@ -2058,9 +2103,8 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         if (hasStarted) {
           animTime += dt;
 
-          // Update Code Editor Typewriter
           if (typedChars < totalCodeChars) {
-            codeCharAccum += dt * 32; // ~32 chars/sec
+            codeCharAccum += dt * 32;
             const step = Math.floor(codeCharAccum);
             if (step > 0) {
               codeCharAccum -= step;
@@ -2082,7 +2126,6 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           spinVel *= 0.94;
         }
 
-        // Update Blizzard Transition
         if (blizzard.active) {
           blizzard.t += dt;
           const p = blizzard.t / blizzard.duration;
@@ -2093,339 +2136,317 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           }
           if (p >= 1) {
             blizzard.active = false;
-            bctx.clearRect(0, 0, blizzW, blizzH);
+            if (bctx) bctx.clearRect(0, 0, blizzW, blizzH);
           }
         }
 
-        // 1. Night Sky Background
-        const skyGrad = ctx.createRadialGradient(TREE_CX, STAGE_H * 0.46, 20, TREE_CX, STAGE_H * 0.46, 460);
-        skyGrad.addColorStop(0, '#071b27');
-        skyGrad.addColorStop(0.55, '#040a14');
-        skyGrad.addColorStop(1, '#03050a');
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+        if (ctx) {
+          // 1. Night Sky Background
+          const skyGrad = ctx.createRadialGradient(TREE_CX, STAGE_H * 0.46, 20, TREE_CX, STAGE_H * 0.46, 460);
+          skyGrad.addColorStop(0, '#071b27');
+          skyGrad.addColorStop(0.55, '#040a14');
+          skyGrad.addColorStop(1, '#03050a');
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
 
-        // 2. Ground Ice Dots & Snowfall
-        ctx.font = '700 10px "Courier New", monospace';
-        for (let i = 0; i < groundDots.length; i++) {
-          const d = groundDots[i];
-          ctx.fillStyle = `rgba(91, 131, 179, ${(d.ice * 0.65).toFixed(2)})`;
-          ctx.fillText('.', d.x, d.y);
-        }
-
-        const snowT = now * 0.001;
-        for (let i = 0; i < snowflakes.length; i++) {
-          const f = snowflakes[i];
-          const wind = Math.sin(1.1 * snowT + f.phase);
-          const sx = ((f.x * STAGE_W + wind * 14 + snowT * 10) % STAGE_W + STAGE_W) % STAGE_W;
-          const sy = ((f.y * STAGE_H + snowT * (18 + 52 * f.speed)) % STAGE_H + STAGE_H) % STAGE_H;
-          const pulse = 0.75 + 0.25 * Math.sin(2 * snowT + f.phase);
-          const shade = (0.32 + 0.64 * f.speed) * pulse;
-          ctx.fillStyle = `rgba(222, 237, 255, ${shade.toFixed(2)})`;
-          ctx.fillText(f.ch, sx, sy);
-        }
-
-        // 3. STAGE 1: Wooden ASCII Trunk (Bottom-to-Top)
-        ctx.font = '700 12px "Courier New", monospace';
-        for (let j = 0; j < 11; j++) {
-          if (t < TIMELINE.trunkStart + 0.032 * j) continue;
-          const ty = 815 - j * 11;
-          const bark = j < 2 ? 'H|HH|HH' : 'HH|HH';
-          ctx.fillStyle = '#dd8948';
-          ctx.fillText(bark, TREE_CX, ty);
-        }
-
-        // 4. UNIFIED 3D DRAW LIST (Foliage/Tokens + Spiral LEDs + Ornaments) -> Sorted Back-to-Front!
-        const drawList = [];
-
-        // 4a. Foliage (Classic ASCII OR Subject Tokens)
-        if (currentModeId === 'classic') {
-          for (let i = 0; i < classicLeaves.length; i++) {
-            const p = classicLeaves[i];
-            if (t < p.born) continue;
-            const a = p.a + spinAngle;
-            const rx = p.r * Math.sin(a);
-            const rz = p.r * Math.cos(a);
-            drawList.push({
-              kind: 'leaf',
-              z: rz,
-              x: TREE_CX + rx,
-              y: p.y + 0.14 * rz,
-              rMax: p.r,
-              p,
-              a,
-              age: t - p.born
-            });
+          // 2. Ground Ice Dots & Snowfall
+          ctx.font = '700 10px "Courier New", monospace';
+          for (let i = 0; i < groundDots.length; i++) {
+            const d = groundDots[i];
+            ctx.fillStyle = 'rgba(91, 131, 179, ' + (d.ice * 0.65).toFixed(2) + ')';
+            ctx.fillText('.', d.x, d.y);
           }
-        } else {
-          const nodes = subjectClouds.get(currentModeId) || [];
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            if (t < n.born) continue;
-            const a = n.a + spinAngle;
-            const rx = n.r * Math.sin(a);
-            const rz = n.r * Math.cos(a);
-            drawList.push({
-              kind: 'token',
-              z: rz,
-              x: TREE_CX + rx,
-              y: n.y + 0.14 * rz,
-              rMax: n.r,
-              n,
-              age: t - n.born
-            });
+
+          const snowT = now * 0.001;
+          for (let i = 0; i < snowflakes.length; i++) {
+            const f = snowflakes[i];
+            const wind = Math.sin(1.1 * snowT + f.phase);
+            const sx = ((f.x * STAGE_W + wind * 14 + snowT * 10) % STAGE_W + STAGE_W) % STAGE_W;
+            const sy = ((f.y * STAGE_H + snowT * (18 + 52 * f.speed)) % STAGE_H + STAGE_H) % STAGE_H;
+            const pulse = 0.75 + 0.25 * Math.sin(2 * snowT + f.phase);
+            const shade = (0.32 + 0.64 * f.speed) * pulse;
+            ctx.fillStyle = 'rgba(222, 237, 255, ' + shade.toFixed(2) + ')';
+            ctx.fillText(f.ch, sx, sy);
           }
-        }
 
-        // 4b. STAGE 2: Continuous 4-Loop Spiral LED Strand
-        if (t >= TIMELINE.ledStart) {
-          for (let i = 0; i < ledPoints.length; i++) {
-            const lp = ledPoints[i];
-            if (t < lp.born) continue;
-            const a = lp.wire + spinAngle;
-            const rx = lp.r * Math.sin(a);
-            const rz = lp.r * Math.cos(a);
-            drawList.push({
-              kind: 'led',
-              z: rz + 4,
-              x: TREE_CX + rx,
-              y: lp.y + 0.14 * rz,
-              rMax: lp.r,
-              lp
-            });
-          }
-        }
-
-        // 4c. STAGE 3a: Colorful 3D Ornaments
-        if (t >= TIMELINE.ornamentStart) {
-          for (let i = 0; i < baubles.length; i++) {
-            const b = baubles[i];
-            if (t < b.born) continue;
-            const a = b.a + spinAngle;
-            const rx = b.r * Math.sin(a);
-            const rz = b.r * Math.cos(a);
-            drawList.push({
-              kind: 'bauble',
-              z: rz + 6,
-              x: TREE_CX + rx,
-              y: b.y + 0.14 * rz,
-              rMax: b.r,
-              b,
-              idx: i
-            });
-          }
-        }
-
-        // Painter's Algorithm: Back-to-Front
-        drawList.sort((a, b) => a.z - b.z);
-
-        for (let i = 0; i < drawList.length; i++) {
-          const item = drawList[i];
-          const depthNorm = clamp((item.z + item.rMax) / (2 * item.rMax + 1), 0, 1);
-
-          if (item.kind === 'leaf') {
-            const { p, a, age } = item;
-            const light = 0.5 + 0.5 * Math.cos(a + 0.54);
-            const shade = (0.38 + 0.72 * light) * p.tint * (0.45 + 0.55 * depthNorm);
-            let r = clamp(shade * 58 + 6, 0, 255);
-            let g = clamp(shade * 218 + 24, 0, 255);
-            let b = clamp(shade * 118 + 14, 0, 255);
-
-            const fresh = 1 - smooth(age / 0.42);
-            r = lerp(r, WHITE[0], fresh);
-            g = lerp(g, WHITE[1], fresh);
-            b = lerp(b, WHITE[2], fresh);
-
-            const size = Math.round(9 + 4.5 * depthNorm);
-            ctx.font = `700 ${size}px "Courier New", monospace`;
-            ctx.fillStyle = `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
-            ctx.fillText(fresh > 0.45 ? '#' : p.ch, item.x, item.y);
-          } else if (item.kind === 'token') {
-            const { n, age } = item;
-            const alpha = (0.24 + 0.76 * depthNorm) * smooth(age / 0.35);
-            const size = Math.round(9.5 + 5.5 * depthNorm);
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.font = `800 ${size}px "Be Vietnam Pro", "Courier New", monospace`;
-            if (depthNorm > 0.55) {
-              ctx.shadowColor = n.color;
-              ctx.shadowBlur = 10;
-            }
-            ctx.fillStyle = age < 0.22 ? '#ffffff' : n.color;
-            ctx.fillText(n.text, item.x, item.y);
-            ctx.restore();
-          } else if (item.kind === 'led') {
-            const { lp } = item;
-            const pulse = Math.pow(0.5 + 0.5 * Math.cos(4.2 * t + lp.lag), 3);
-            const lit = lp.isBulb;
-            const ch = lit ? (pulse > 0.5 ? '@' : 'o') : (lp.idx % 3 ? '+' : '*');
-            const alpha = 0.28 + 0.72 * depthNorm;
-
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            if (lit && depthNorm > 0.4) {
-              ctx.shadowColor = 'rgba(255, 200, 75, 0.98)';
-              ctx.shadowBlur = 12 + pulse * 10;
-              ctx.font = '700 13px "Courier New", monospace';
-            } else {
-              ctx.font = '700 10.5px "Courier New", monospace';
-            }
-            ctx.fillStyle = lit ? '#fff3b0' : '#ffd875';
-            ctx.fillText(ch, item.x, item.y);
-            ctx.restore();
-          } else if (item.kind === 'bauble') {
-            const { b, idx } = item;
-            const c = ORNAMENT_COLORS[b.colorIdx];
-            const shine = 0.8 + 0.2 * Math.cos(idx + 2.2 * t);
-            const alpha = 0.32 + 0.68 * depthNorm;
-            const rad = b.size * (0.72 + 0.35 * depthNorm);
-
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.shadowColor = `rgb(${c[0]},${c[1]},${c[2]})`;
-            ctx.shadowBlur = depthNorm > 0.45 ? 12 : 4;
-            ctx.fillStyle = `rgb(${Math.min(255, Math.round(c[0] * shine))},${Math.min(255, Math.round(c[1] * shine))},${Math.min(255, Math.round(c[2] * shine))})`;
-            ctx.beginPath();
-            ctx.arc(item.x, item.y, rad, 0, TAU);
-            ctx.fill();
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-            ctx.beginPath();
-            ctx.arc(item.x - rad * 0.3, item.y - rad * 0.3, rad * 0.28, 0, TAU);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        // 5. STAGE 3b: Large Radiant Star (Appears LAST on tree)
-        if (t >= TIMELINE.starStart) {
-          const starAge = t - TIMELINE.starStart;
-          const starReveal = smooth(starAge / (TIMELINE.starEnd - TIMELINE.starStart));
-          const starCX = TREE_CX;
-          const starCY = TREE_TOP_Y - 26;
-          const pulse = 0.90 + 0.16 * Math.sin(3.4 * t);
-
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          const haloR = (74 + 16 * pulse) * starReveal;
-          const halo = ctx.createRadialGradient(starCX, starCY, 2, starCX, starCY, haloR);
-          halo.addColorStop(0, `rgba(255, 253, 220, ${(0.90 * starReveal).toFixed(2)})`);
-          halo.addColorStop(0.28, `rgba(255, 222, 95, ${(0.55 * starReveal).toFixed(2)})`);
-          halo.addColorStop(0.65, `rgba(255, 175, 45, ${(0.20 * starReveal).toFixed(2)})`);
-          halo.addColorStop(1, 'rgba(255, 175, 45, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(starCX, starCY, haloR, 0, TAU);
-          ctx.fill();
-
-          if (starReveal > 0.45) {
-            const rayLen = (40 + 14 * Math.sin(4.2 * t)) * starReveal;
-            ctx.strokeStyle = `rgba(255, 245, 185, ${(0.44 * starReveal).toFixed(2)})`;
-            ctx.lineWidth = 2;
-            for (let r = 0; r < 4; r++) {
-              const ang = (r * Math.PI) / 4 + Math.sin(t * 1.1) * 0.06;
-              ctx.beginPath();
-              ctx.moveTo(starCX - Math.cos(ang) * rayLen, starCY - Math.sin(ang) * rayLen);
-              ctx.lineTo(starCX + Math.cos(ang) * rayLen, starCY + Math.sin(ang) * rayLen);
-              ctx.stroke();
-            }
-          }
-          ctx.restore();
-
-          ctx.save();
+          // 3. Stage 1: Wooden ASCII Trunk
           ctx.font = '700 12px "Courier New", monospace';
-          ctx.shadowColor = '#ffd84d';
-          ctx.shadowBlur = 16 * pulse;
-          const totalStarRows = STAR_PATTERN.length;
-          for (let row = 0; row < totalStarRows; row++) {
-            const rowBorn = TIMELINE.starStart + ((totalStarRows - 1 - row) / totalStarRows) * 0.85;
-            const rAge = t - rowBorn;
-            if (rAge < 0) continue;
-            const line = STAR_PATTERN[row];
-            for (let col = 0; col < line.length; col++) {
-              const ch = line[col];
-              if (ch === ' ') continue;
-              const px = starCX + (col - (line.length - 1) / 2) * 6.8;
-              const py = starCY + (row - (totalStarRows - 1) / 2) * 9.2;
-              ctx.fillStyle = rAge < 0.18 ? '#ffffff' : (ch === '@' ? '#fffef0' : ch === '#' ? '#fff5a8' : '#ffd84d');
-              ctx.fillText(ch, px, py);
+          for (let j = 0; j < 11; j++) {
+            if (t < TIMELINE.trunkStart + 0.032 * j) continue;
+            const ty = 815 - j * 11;
+            const bark = j < 2 ? 'H|HH|HH' : 'HH|HH';
+            ctx.fillStyle = '#dd8948';
+            ctx.fillText(bark, TREE_CX, ty);
+          }
+
+          // 4. Unified 3D Draw List
+          const drawList = [];
+
+          if (currentModeId === 'classic') {
+            for (let i = 0; i < classicLeaves.length; i++) {
+              const p = classicLeaves[i];
+              if (t < p.born) continue;
+              const a = p.a + spinAngle;
+              const rx = p.r * Math.sin(a);
+              const rz = p.r * Math.cos(a);
+              drawList.push({
+                kind: 'leaf', z: rz, x: TREE_CX + rx, y: p.y + 0.14 * rz,
+                rMax: p.r, p: p, a: a, age: t - p.born
+              });
+            }
+          } else {
+            const nodes = subjectClouds.get(currentModeId) || [];
+            for (let i = 0; i < nodes.length; i++) {
+              const n = nodes[i];
+              if (t < n.born) continue;
+              const a = n.a + spinAngle;
+              const rx = n.r * Math.sin(a);
+              const rz = n.r * Math.cos(a);
+              drawList.push({
+                kind: 'token', z: rz, x: TREE_CX + rx, y: n.y + 0.14 * rz,
+                rMax: n.r, n: n, age: t - n.born
+              });
             }
           }
-          ctx.restore();
-        }
 
-        // 6. STAGE 1 (Simultaneous): 3 Pixel Gift Boxes
-        giftSprites.forEach((gObj, idx) => {
-          const age = t - TIMELINE.giftStart[idx];
-          drawFrostReveal(ctx, gObj.sprite, gObj.x - 36, gObj.y - 68, age, TIMELINE.giftDuration, {
-            x0: gObj.x - gObj.w / 2, y0: gObj.y - 3, x1: gObj.x + gObj.w / 2, y1: gObj.y + 4
-          });
-        });
-
-        // 7. STAGE 4: "MERRY CHRISTMAS" Pixel Title
-        drawTitle(ctx, t);
-
-        // 8. STAGE 5: 3 Christmas Cats
-        cats.forEach((cObj, idx) => {
-          const age = t - TIMELINE.catStart[idx];
-          if (age <= 0) return;
-
-          const phase = idx * 0.35;
-          let lift = 0;
-          if (age >= TIMELINE.catDuration) {
-            const cycle = (age - TIMELINE.catDuration + phase) % 3.6;
-            if (cycle < 0.55) {
-              const u = cycle / 0.55;
-              lift = 64 * u * (1 - u);
+          if (t >= TIMELINE.ledStart) {
+            for (let i = 0; i < ledPoints.length; i++) {
+              const lp = ledPoints[i];
+              if (t < lp.born) continue;
+              const a = lp.wire + spinAngle;
+              const rx = lp.r * Math.sin(a);
+              const rz = lp.r * Math.cos(a);
+              drawList.push({
+                kind: 'led', z: rz + 4, x: TREE_CX + rx, y: lp.y + 0.14 * rz,
+                rMax: lp.r, lp: lp
+              });
             }
           }
-          const blink = age >= TIMELINE.catDuration && ((t + phase * 2) % (3.1 + 0.2 * idx) < 0.15);
-          const earTwitch = age >= TIMELINE.catDuration && ((t + phase) % 2.8 < 0.25) ? 1 : 0;
-          const tailSwing = age >= TIMELINE.catDuration ? Math.round(Math.sin(t * 4.2 + idx * 1.4) * 2) : 0;
 
-          const sprite = cObj.cat.getPose(blink, earTwitch, tailSwing, lift > 5);
-          const sw = 32 - Math.round(lift * 0.3);
-          drawFrostReveal(ctx, sprite, cObj.x - 48, cObj.ground - 116 - Math.round(lift),
-            age, TIMELINE.catDuration,
-            { x0: cObj.x - sw, y0: cObj.ground - 5, x1: cObj.x + sw, y1: cObj.ground + 6 }
-          );
+          if (t >= TIMELINE.ornamentStart) {
+            for (let i = 0; i < baubles.length; i++) {
+              const b = baubles[i];
+              if (t < b.born) continue;
+              const a = b.a + spinAngle;
+              const rx = b.r * Math.sin(a);
+              const rz = b.r * Math.cos(a);
+              drawList.push({
+                kind: 'bauble', z: rz + 6, x: TREE_CX + rx, y: b.y + 0.14 * rz,
+                rMax: b.r, b: b, idx: i
+              });
+            }
+          }
 
-          if (t >= TIMELINE.bubbleStart) {
-            const u = (t - TIMELINE.bubbleStart - 0.18 * idx) % 4.1;
-            if (u > 0 && u < 1.9) {
-              const scale = u < 0.15 ? 1 : 2;
-              const alpha = u > 1.35 ? clamp((1.9 - u) / 0.55, 0, 1) : 1;
+          drawList.sort(function (a, b) { return a.z - b.z; });
+
+          for (let i = 0; i < drawList.length; i++) {
+            const item = drawList[i];
+            const depthNorm = clamp((item.z + item.rMax) / (2 * item.rMax + 1), 0, 1);
+
+            if (item.kind === 'leaf') {
+              const p = item.p;
+              const light = 0.5 + 0.5 * Math.cos(item.a + 0.54);
+              const shade = (0.38 + 0.72 * light) * p.tint * (0.45 + 0.55 * depthNorm);
+              let r = clamp(shade * 58 + 6, 0, 255);
+              let g = clamp(shade * 218 + 24, 0, 255);
+              let b = clamp(shade * 118 + 14, 0, 255);
+
+              const fresh = 1 - smooth(item.age / 0.42);
+              r = lerp(r, WHITE[0], fresh);
+              g = lerp(g, WHITE[1], fresh);
+              b = lerp(b, WHITE[2], fresh);
+
+              const size = Math.round(9 + 4.5 * depthNorm);
+              ctx.font = '700 ' + size + 'px "Courier New", monospace';
+              ctx.fillStyle = 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
+              ctx.fillText(fresh > 0.45 ? '#' : p.ch, item.x, item.y);
+            } else if (item.kind === 'token') {
+              const n = item.n;
+              const alpha = (0.24 + 0.76 * depthNorm) * smooth(item.age / 0.35);
+              const size = Math.round(9.5 + 5.5 * depthNorm);
               ctx.save();
               ctx.globalAlpha = alpha;
-              ctx.imageSmoothingEnabled = false;
-              ctx.drawImage(heartSprite,
-                cObj.x - 4 * scale + Math.round(5 * Math.sin(4 * u + idx)),
-                cObj.ground - 128 - Math.round(14 * u),
-                9 * scale, 8 * scale);
+              ctx.font = '800 ' + size + 'px "Be Vietnam Pro", "Courier New", monospace';
+              if (depthNorm > 0.55) {
+                ctx.shadowColor = n.color;
+                ctx.shadowBlur = 10;
+              }
+              ctx.fillStyle = item.age < 0.22 ? '#ffffff' : n.color;
+              ctx.fillText(n.text, item.x, item.y);
+              ctx.restore();
+            } else if (item.kind === 'led') {
+              const lp = item.lp;
+              const pulse = Math.pow(0.5 + 0.5 * Math.cos(4.2 * t + lp.lag), 3);
+              const lit = lp.isBulb;
+              const ch = lit ? (pulse > 0.5 ? '@' : 'o') : (lp.idx % 3 ? '+' : '*');
+              const alpha = 0.28 + 0.72 * depthNorm;
+
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              if (lit && depthNorm > 0.4) {
+                ctx.shadowColor = 'rgba(255, 200, 75, 0.98)';
+                ctx.shadowBlur = 12 + pulse * 10;
+                ctx.font = '700 13px "Courier New", monospace';
+              } else {
+                ctx.font = '700 10.5px "Courier New", monospace';
+              }
+              ctx.fillStyle = lit ? '#fff3b0' : '#ffd875';
+              ctx.fillText(ch, item.x, item.y);
+              ctx.restore();
+            } else if (item.kind === 'bauble') {
+              const b = item.b;
+              const c = ORNAMENT_COLORS[b.colorIdx];
+              const shine = 0.8 + 0.2 * Math.cos(item.idx + 2.2 * t);
+              const alpha = 0.32 + 0.68 * depthNorm;
+              const rad = b.size * (0.72 + 0.35 * depthNorm);
+
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.shadowColor = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+              ctx.shadowBlur = depthNorm > 0.45 ? 12 : 4;
+              ctx.fillStyle = 'rgb(' + Math.min(255, Math.round(c[0] * shine)) + ',' + Math.min(255, Math.round(c[1] * shine)) + ',' + Math.min(255, Math.round(c[2] * shine)) + ')';
+              ctx.beginPath();
+              ctx.arc(item.x, item.y, rad, 0, TAU);
+              ctx.fill();
+
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+              ctx.beginPath();
+              ctx.arc(item.x - rad * 0.3, item.y - rad * 0.3, rad * 0.28, 0, TAU);
+              ctx.fill();
               ctx.restore();
             }
           }
-        });
 
-        // 9. STAGE 5: Santa Claus + Speech Bubble
-        const santaAge = t - TIMELINE.santaStart;
-        if (santaAge > 0) {
-          const motion = Math.max(0, santaAge - TIMELINE.santaDuration);
-          const amp = 0.62 + 0.38 * Math.cos(1.4 * motion);
-          const wave = Math.round(3 * Math.sin(6 * motion) * amp);
-          const blink = (motion + 1.8) % 3.84 < 0.15;
-          const bob = Math.sin(motion * 3.4) > 0 ? 1 : 0;
+          // 5. Large Radiant Star
+          if (t >= TIMELINE.starStart) {
+            const starAge = t - TIMELINE.starStart;
+            const starReveal = smooth(starAge / (TIMELINE.starEnd - TIMELINE.starStart));
+            const starCX = TREE_CX;
+            const starCY = TREE_TOP_Y - 26;
+            const pulse = 0.90 + 0.16 * Math.sin(3.4 * t);
 
-          drawFrostReveal(ctx, santa.getPose(wave, blink, bob), 560, 694, santaAge, TIMELINE.santaDuration,
-            { x0: 582, y0: 830, x1: 684, y1: 844 });
-          drawSpeechBubble(ctx, t);
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const haloR = (74 + 16 * pulse) * starReveal;
+            const halo = ctx.createRadialGradient(starCX, starCY, 2, starCX, starCY, haloR);
+            halo.addColorStop(0, 'rgba(255, 253, 220, ' + (0.90 * starReveal).toFixed(2) + ')');
+            halo.addColorStop(0.28, 'rgba(255, 222, 95, ' + (0.55 * starReveal).toFixed(2) + ')');
+            halo.addColorStop(0.65, 'rgba(255, 175, 45, ' + (0.20 * starReveal).toFixed(2) + ')');
+            halo.addColorStop(1, 'rgba(255, 175, 45, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(starCX, starCY, haloR, 0, TAU);
+            ctx.fill();
+
+            if (starReveal > 0.45) {
+              const rayLen = (40 + 14 * Math.sin(4.2 * t)) * starReveal;
+              ctx.strokeStyle = 'rgba(255, 245, 185, ' + (0.44 * starReveal).toFixed(2) + ')';
+              ctx.lineWidth = 2;
+              for (let r = 0; r < 4; r++) {
+                const ang = (r * Math.PI) / 4 + Math.sin(t * 1.1) * 0.06;
+                ctx.beginPath();
+                ctx.moveTo(starCX - Math.cos(ang) * rayLen, starCY - Math.sin(ang) * rayLen);
+                ctx.lineTo(starCX + Math.cos(ang) * rayLen, starCY + Math.sin(ang) * rayLen);
+                ctx.stroke();
+              }
+            }
+            ctx.restore();
+
+            ctx.save();
+            ctx.font = '700 12px "Courier New", monospace';
+            ctx.shadowColor = '#ffd84d';
+            ctx.shadowBlur = 16 * pulse;
+            const totalStarRows = STAR_PATTERN.length;
+            for (let row = 0; row < totalStarRows; row++) {
+              const rowBorn = TIMELINE.starStart + ((totalStarRows - 1 - row) / totalStarRows) * 0.85;
+              const rAge = t - rowBorn;
+              if (rAge < 0) continue;
+              const line = STAR_PATTERN[row];
+              for (let col = 0; col < line.length; col++) {
+                const ch = line.charAt(col);
+                if (ch === ' ') continue;
+                const px = starCX + (col - (line.length - 1) / 2) * 6.8;
+                const py = starCY + (row - (totalStarRows - 1) / 2) * 9.2;
+                ctx.fillStyle = rAge < 0.18 ? '#ffffff' : (ch === '@' ? '#fffef0' : ch === '#' ? '#fff5a8' : '#ffd84d');
+                ctx.fillText(ch, px, py);
+              }
+            }
+            ctx.restore();
+          }
+
+          // 6. 3 Pixel Gift Boxes
+          giftSprites.forEach(function (gObj, idx) {
+            const age = t - TIMELINE.giftStart[idx];
+            drawFrostReveal(ctx, gObj.sprite, gObj.x - 36, gObj.y - 68, age, TIMELINE.giftDuration, {
+              x0: gObj.x - gObj.w / 2, y0: gObj.y - 3, x1: gObj.x + gObj.w / 2, y1: gObj.y + 4
+            });
+          });
+
+          // 7. "MERRY CHRISTMAS" Pixel Title
+          drawTitle(ctx, t);
+
+          // 8. 3 Christmas Cats
+          cats.forEach(function (cObj, idx) {
+            const age = t - TIMELINE.catStart[idx];
+            if (age <= 0) return;
+
+            const phase = idx * 0.35;
+            let lift = 0;
+            if (age >= TIMELINE.catDuration) {
+              const cycle = (age - TIMELINE.catDuration + phase) % 3.6;
+              if (cycle < 0.55) {
+                const u = cycle / 0.55;
+                lift = 64 * u * (1 - u);
+              }
+            }
+            const blink = age >= TIMELINE.catDuration && ((t + phase * 2) % (3.1 + 0.2 * idx) < 0.15);
+            const earTwitch = age >= TIMELINE.catDuration && ((t + phase) % 2.8 < 0.25) ? 1 : 0;
+            const tailSwing = age >= TIMELINE.catDuration ? Math.round(Math.sin(t * 4.2 + idx * 1.4) * 2) : 0;
+
+            const sprite = cObj.cat.getPose(blink, earTwitch, tailSwing, lift > 5);
+            const sw = 32 - Math.round(lift * 0.3);
+            drawFrostReveal(ctx, sprite, cObj.x - 48, cObj.ground - 116 - Math.round(lift),
+              age, TIMELINE.catDuration,
+              { x0: cObj.x - sw, y0: cObj.ground - 5, x1: cObj.x + sw, y1: cObj.ground + 6 }
+            );
+
+            if (t >= TIMELINE.bubbleStart) {
+              const u = (t - TIMELINE.bubbleStart - 0.18 * idx) % 4.1;
+              if (u > 0 && u < 1.9) {
+                const scale = u < 0.15 ? 1 : 2;
+                const alpha = u > 1.35 ? clamp((1.9 - u) / 0.55, 0, 1) : 1;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(heartSprite,
+                  cObj.x - 4 * scale + Math.round(5 * Math.sin(4 * u + idx)),
+                  cObj.ground - 128 - Math.round(14 * u),
+                  9 * scale, 8 * scale);
+                ctx.restore();
+              }
+            }
+          });
+
+          // 9. Santa Claus + Speech Bubble
+          const santaAge = t - TIMELINE.santaStart;
+          if (santaAge > 0) {
+            const motion = Math.max(0, santaAge - TIMELINE.santaDuration);
+            const amp = 0.62 + 0.38 * Math.cos(1.4 * motion);
+            const wave = Math.round(3 * Math.sin(6 * motion) * amp);
+            const blink = (motion + 1.8) % 3.84 < 0.15;
+            const bob = Math.sin(motion * 3.4) > 0 ? 1 : 0;
+
+            drawFrostReveal(ctx, santa.getPose(wave, blink, bob), 560, 694, santaAge, TIMELINE.santaDuration,
+              { x0: 582, y0: 830, x1: 684, y1: 844 });
+            drawSpeechBubble(ctx, t);
+          }
         }
 
         // 10. Fullscreen Blizzard Transition Overlay
-        if (blizzard.active) {
+        if (blizzard.active && bctx) {
           bctx.clearRect(0, 0, blizzW, blizzH);
           const p = clamp(blizzard.t / blizzard.duration, 0, 1);
           const wallCenter = lerp(-blizzW * 0.35, blizzW * 1.35, p);
@@ -2435,9 +2456,9 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
           bctx.save();
           const mist = bctx.createLinearGradient(wallCenter - wallHalf, 0, wallCenter + wallHalf, 0);
           mist.addColorStop(0, 'rgba(225, 244, 255, 0)');
-          mist.addColorStop(0.32, `rgba(235, 248, 255, ${(0.76 * peak).toFixed(2)})`);
-          mist.addColorStop(0.5, `rgba(255, 255, 255, ${(0.98 * peak).toFixed(2)})`);
-          mist.addColorStop(0.68, `rgba(225, 244, 255, ${(0.76 * peak).toFixed(2)})`);
+          mist.addColorStop(0.32, 'rgba(235, 248, 255, ' + (0.76 * peak).toFixed(2) + ')');
+          mist.addColorStop(0.5, 'rgba(255, 255, 255, ' + (0.98 * peak).toFixed(2) + ')');
+          mist.addColorStop(0.68, 'rgba(225, 244, 255, ' + (0.76 * peak).toFixed(2) + ')');
           mist.addColorStop(1, 'rgba(225, 244, 255, 0)');
           bctx.fillStyle = mist;
           bctx.fillRect(0, 0, blizzW, blizzH);
@@ -2451,7 +2472,7 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
             const localAlpha = clamp(1 - distFromWall, 0, 1) * pt.alpha * peak;
             if (localAlpha <= 0.02) continue;
 
-            bctx.strokeStyle = `rgba(255, 255, 255, ${localAlpha.toFixed(2)})`;
+            bctx.strokeStyle = 'rgba(255, 255, 255, ' + localAlpha.toFixed(2) + ')';
             bctx.lineWidth = pt.size;
             bctx.beginPath();
             bctx.moveTo(px, py);
@@ -2464,16 +2485,12 @@ giángSinh.chúcMừng("Merry Christmas — Mong mọi điều dịu dàng nhấ
         requestAnimationFrame(renderFrame);
       }
 
-      window.addEventListener('load', () => {
+      window.addEventListener('load', function () {
         resizeBlizzard();
-        buildGreetingSegments();
+        buildGreetingSegments(currentWishIdx);
         if (autoStartFromUrl) {
-          welcomeModal.classList.add('hidden');
-          topUI.classList.add('visible');
-          codeWindow.classList.add('visible');
-          musicBar.classList.add('visible');
-          hasStarted = true;
-        } else {
+          openCardExperience(true);
+        } else if (nameInput) {
           nameInput.focus();
         }
         requestAnimationFrame(renderFrame);
