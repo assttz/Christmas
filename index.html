@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas — 3D ASCII & STEM Tree</title>
+  <title>Merry Christmas — 3D ASCII & 6-Theme Tree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -64,70 +64,121 @@
       );
     }
 
-    /* Top Floating Action Bar */
-    .top-bar {
+    /* Top Floating Controls Container */
+    .top-ui {
       position: fixed;
-      top: max(10px, env(safe-area-inset-top));
+      top: max(8px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 20px);
+      width: calc(100% - 16px);
       max-width: 720px;
       z-index: 15;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 6px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.45s ease;
     }
 
-    .top-bar.visible {
+    .top-ui.visible {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .bar-group {
+    .top-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      flex-wrap: wrap;
+    }
+
+    /* 6-Mode Horizontal Pill Selector */
+    .mode-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 2px;
+      flex: 1;
+    }
+
+    .mode-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-pill {
+      background: rgba(8, 19, 34, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(148, 163, 184, 0.34);
+      color: #cbd5e1;
+      font-family: var(--ui-font);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mode-pill:hover {
+      border-color: rgba(255, 212, 102, 0.7);
+      color: #ffffff;
+    }
+
+    .mode-pill:active {
+      transform: scale(0.95);
+    }
+
+    .mode-pill.active {
+      background: rgba(16, 36, 62, 0.96);
+      border-color: var(--pill-accent, #ffd466);
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--pill-glow, rgba(255, 212, 102, 0.38));
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .ctrl-btn {
-      background: rgba(8, 19, 34, 0.8);
+      background: rgba(8, 19, 34, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1.5px solid rgba(255, 212, 102, 0.36);
       color: #f1f5f9;
       font-family: var(--ui-font);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
     .ctrl-btn:hover {
       border-color: var(--gold);
       background: rgba(16, 33, 56, 0.94);
-      transform: translateY(-1px);
     }
 
     .ctrl-btn:active {
       transform: scale(0.95);
-    }
-
-    .ctrl-btn.mode-academic {
-      border-color: #38bdf8;
-      color: #bae6fd;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
     }
 
     /* Bottom Compact Music Player Bar */
@@ -140,7 +191,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(8, 18, 32, 0.84);
+      background: rgba(8, 18, 32, 0.86);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1.5px solid rgba(255, 212, 102, 0.38);
@@ -197,7 +248,7 @@
       font-family: var(--ui-font);
       font-size: 12px;
       font-weight: 700;
-      max-width: 175px;
+      max-width: 170px;
       outline: none;
       cursor: pointer;
       padding: 2px 4px;
@@ -218,11 +269,12 @@
       color: #fde68a;
       border: 1px solid rgba(255, 212, 102, 0.35);
       white-space: nowrap;
-      display: none;
     }
 
-    .music-badge.show {
-      display: inline-block;
+    .music-badge.mp3 {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.45);
     }
 
     /* Christmas Welcome / Name Input Modal */
@@ -376,12 +428,12 @@
     }
 
     @media (max-width: 520px) {
-      .ctrl-btn {
+      .mode-pill, .ctrl-btn {
         font-size: 11px;
-        padding: 6px 9px;
+        padding: 5px 8px;
       }
       .track-select {
-        max-width: 132px;
+        max-width: 128px;
         font-size: 11px;
       }
       .christmas-card {
@@ -396,16 +448,14 @@
   <canvas id="christmas-canvas"></canvas>
   <div class="scanlines"></div>
 
-  <!-- Top Controls Bar -->
-  <div id="top-bar" class="top-bar">
-    <div class="bar-group">
-      <button id="btn-mode" class="ctrl-btn" title="Chuyển đổi giữa cây thông Cổ điển và Học thuật">
-        ❄️ Cây: Cổ điển
-      </button>
-    </div>
-    <div class="bar-group">
-      <button id="btn-replay" class="ctrl-btn" title="Xem lại hoạt ảnh từ đầu">↺ Phát lại</button>
-      <button id="btn-rename" class="ctrl-btn" title="Đổi tên người nhận">✎ Đổi tên</button>
+  <!-- Top UI: 6 Tree Modes + Replay & Rename -->
+  <div id="top-ui" class="top-ui">
+    <div class="top-row">
+      <div id="mode-strip" class="mode-strip" role="tablist" aria-label="Chọn dạng cây thông"></div>
+      <div class="action-group">
+        <button id="btn-replay" class="ctrl-btn" title="Xem lại hoạt ảnh từ đầu">↺</button>
+        <button id="btn-rename" class="ctrl-btn" title="Đổi tên người nhận">✎ Tên</button>
+      </div>
     </div>
   </div>
 
@@ -415,7 +465,7 @@
     <button id="btn-play" class="music-icon-btn" title="Phát / Tạm dừng">▶</button>
     <button id="btn-next" class="music-icon-btn" title="Bài tiếp theo">⏭</button>
     <select id="track-select" class="track-select" aria-label="Chọn bài hát Giáng sinh"></select>
-    <span id="music-badge" class="music-badge" title="Đang phát giai điệu mẫu vì chưa tìm thấy file MP3">Nhạc mẫu</span>
+    <span id="music-badge" class="music-badge">Nhạc mẫu</span>
   </div>
 
   <!-- Christmas Welcome / Name Input Modal -->
@@ -423,7 +473,7 @@
     <div class="christmas-card">
       <div class="modal-badge" aria-hidden="true">🎄</div>
       <h1 id="modal-title" class="modal-heading">Chào mừng đến với đêm Giáng sinh</h1>
-      <p class="modal-sub">Cây thông 3D lấp lánh, những chú mèo Noel và ông già Noel đang chờ gửi lời chúc đến bạn.</p>
+      <p class="modal-sub">6 phiên bản cây thông 3D xoay lấp lánh, những chú mèo Noel và ông già Noel đang chờ gửi lời chúc đến bạn.</p>
       <div class="input-group">
         <label for="user-name-input" class="input-label">Nhập tên của bạn để nhận lời chúc:</label>
         <input
@@ -436,7 +486,7 @@
         />
       </div>
       <button id="btn-open-card" class="submit-btn">Mở Thiệp Giáng Sinh ✨</button>
-      <div class="modal-footer-note">❄ Kéo ngang màn hình để xoay cây thông • Bấm đổi cây để xem hiệu ứng bão tuyết</div>
+      <div class="modal-footer-note">❄ Kéo ngang để xoay cây thông • Chọn 6 dạng cây để gọi bão tuyết</div>
     </div>
   </div>
 
@@ -446,40 +496,36 @@
 
       /* =========================================================================
          DANH SÁCH NHẠC MP3 (HƯỚNG DẪN UPLOAD LÊN GITHUB)
-         -------------------------------------------------------------------------
-         1. Tạo thư mục tên "music" cùng cấp với file index.html trên GitHub.
-         2. Upload 4 file nhạc .mp3 của bạn vào thư mục "music/" và đặt tên:
-            song1.mp3, song2.mp3, song3.mp3, song4.mp3 (hoặc sửa lại đường dẫn `src` bên dưới).
-         3. Nếu chưa upload file .mp3, web sẽ TỰ ĐỘNG phát 4 giai điệu hộp nhạc
-            Giáng sinh mẫu tương ứng để bạn luôn nghe được nhạc!
+         Tạo thư mục "music" cùng cấp với index.html và upload song1.mp3 -> song4.mp3.
+         Nếu chưa có file MP3, web tự động phát 4 giai điệu hộp nhạc Giáng sinh mẫu.
          ========================================================================= */
       const PLAYLIST = [
-        { title: '1. Jingle Bells',                 src: './music/song1.mp3', fallbackId: 0 },
-        { title: '2. We Wish You a Merry Xmas',     src: './music/song2.mp3', fallbackId: 1 },
-        { title: '3. Silent Night',                 src: './music/song3.mp3', fallbackId: 2 },
-        { title: '4. Deck the Halls',               src: './music/song4.mp3', fallbackId: 3 }
+        { title: '1. Jingle Bells',             src: './music/song1.mp3', fallbackId: 0 },
+        { title: '2. We Wish You a Merry Xmas', src: './music/song2.mp3', fallbackId: 1 },
+        { title: '3. Silent Night',             src: './music/song3.mp3', fallbackId: 2 },
+        { title: '4. Deck the Halls',           src: './music/song4.mp3', fallbackId: 3 }
       ];
 
       /* =========================================================================
-         1. CONSTANTS & STAGED TIMELINE
+         1. CONSTANTS, 6 TREE MODES & STAGED TIMELINE
          ========================================================================= */
       const STAGE_W = 720;
       const STAGE_H = 900;
       const TAU = Math.PI * 2;
       const WHITE = [248, 252, 255];
 
-      // ASCII Grid dimensions (Faithful to Christmas.py, slightly taller for fuller tree)
-      const COLS = 105;
-      const ROWS = 74;
-      const CENTER_COL = Math.floor(COLS / 2);
+      // Faithful Christmas.py ASCII Grid dimensions
+      const COLS = 103;
+      const ROWS = 66;
+      const CENTER = Math.floor(COLS / 2); // 51
 
       const TIMELINE = {
         // Stage 1: Tree & Gift Boxes (0.0s -> 4.3s)
         trunkStart: 0.0,
-        foliageStart: 0.2,
+        foliageStart: 0.15,
         foliageEnd: 4.2,
-        giftStart: [0.4, 1.1, 1.8],
-        giftDuration: 2.3,
+        giftStart: [0.35, 1.05, 1.75],
+        giftDuration: 2.25,
 
         // Stage 2: Spiral LED Strand (4.4s -> 6.6s)
         ledStart: 4.4,
@@ -495,12 +541,97 @@
         titleStart: 10.0,
 
         // Stage 5: 3 Christmas Cats + Santa Claus (12.8s -> 17.2s)
-        catStart: [12.8, 13.5, 14.2],
-        catDuration: 2.25,
-        santaStart: 14.9,
-        santaDuration: 2.3,
-        bubbleStart: 17.1
+        catStart: [12.8, 13.45, 14.1],
+        catDuration: 2.2,
+        santaStart: 14.75,
+        santaDuration: 2.25,
+        bubbleStart: 16.95
       };
+
+      // 6 Independent Tree Modes
+      const TREE_MODES = [
+        {
+          id: 'classic',
+          label: '🎄 Cơ bản',
+          accent: '#4ade80',
+          glow: 'rgba(74, 222, 128, 0.42)',
+          dustRGB: [63, 201, 109],
+          tokens: null
+        },
+        {
+          id: 'math',
+          label: '📐 Toán',
+          accent: '#38bdf8',
+          glow: 'rgba(56, 189, 248, 0.42)',
+          dustRGB: [56, 189, 248],
+          palette: ['#38bdf8', '#67e8f9', '#fde047', '#93c5fd', '#facc15'],
+          tokens: [
+            'e^(iπ)+1=0', '∫f(x)dx', 'sin²x+cos²x=1', 'Δ=b²-4ac', 'lim',
+            "f'(x)", 'logₐb', 'Σ', 'π≈3.14', 'a²+b²=c²',
+            '√x', '∞', '∀x∈ℝ', 'Cₙᵏ', 'P(A|B)',
+            'y=ax+b', 'det(A)', '|z|', 'tan x', 'cos 2x'
+          ]
+        },
+        {
+          id: 'chem',
+          label: '🧪 Hóa',
+          accent: '#34d399',
+          glow: 'rgba(52, 211, 153, 0.42)',
+          dustRGB: [45, 212, 191],
+          palette: ['#4ade80', '#34d399', '#2dd4bf', '#a7f3d0', '#5eead4'],
+          tokens: [
+            'H₂SO₄', 'C₆H₁₂O₆', 'CH₃COOH', 'KMnO₄', 'Fe₃O₄',
+            'NaOH', 'HNO₃', 'NH₃', 'CaCO₃', 'C₂H₅OH',
+            'CuSO₄', 'AgNO₃', 'CO₂', 'H₂O', 'pH',
+            'C₆H₆', 'CH₄', 'NaCl', 'Al₂O₃', 'Cl₂',
+            'O₃', 'Fe₂O₃', 'HCl', 'ΔH°'
+          ]
+        },
+        {
+          id: 'phys',
+          label: '⚡ Lí',
+          accent: '#fb923c',
+          glow: 'rgba(251, 146, 60, 0.45)',
+          dustRGB: [251, 146, 60],
+          palette: ['#fbbf24', '#fb923c', '#f97316', '#c084fc', '#fde047'],
+          tokens: [
+            'E=mc²', 'F=ma', 'U=IR', 'λ=v/f', 'W=½mv²',
+            'Q=mcΔt', 'p=mv', 'E=hf', 'F=kx', 'T=2π√(l/g)',
+            'P=UI', 'Φ=BS', 'A=Fs', 'v=v₀+at', 'g=9.8',
+            'c=3·10⁸', 'PV=nRT', 'ΔU=Q+A', 'ω=2πf', 'I=U/R'
+          ]
+        },
+        {
+          id: 'eng',
+          label: '🇬🇧 Anh',
+          accent: '#f472b6',
+          glow: 'rgba(244, 114, 182, 0.45)',
+          dustRGB: [244, 114, 182],
+          palette: ['#f9a8d4', '#fbcfe8', '#ffffff', '#e0f2fe', '#fde047'],
+          tokens: [
+            'MERRY', 'CHRISTMAS', 'PEACE', 'JOY', 'HOPE',
+            'LOVE', 'DREAM', 'MAGIC', 'SNOW', 'STAR',
+            'WISH', 'WARM', 'BELIEVE', 'SHINE', 'GRACE',
+            'SPARKLE', 'WINTER', 'WONDER', 'CHEER', 'FAITH',
+            'BLESS', 'LIGHT', 'JINGLE', 'FROST'
+          ]
+        },
+        {
+          id: 'lit',
+          label: '📖 Văn',
+          accent: '#fb7185',
+          glow: 'rgba(251, 113, 133, 0.45)',
+          dustRGB: [244, 63, 94],
+          palette: ['#fb7185', '#fda4af', '#fcd34d', '#fef08a', '#fecdd3'],
+          tokens: [
+            'Ánh Trăng', 'Tây Tiến', 'Việt Bắc', 'Sóng', 'Đất Nước',
+            'Lặng Lẽ', 'Hồn Thơ', 'Đêm Đông', 'Bình Yên', 'Trăng Khuya',
+            'Gió Bấc', 'Hoa Tuyết', 'Bến Đò', 'Nắng Mai', 'Mây Trắng',
+            'Hương Xuân', 'Tình Thơ', 'Cố Đô', 'Sông Hương', 'Lá Rơi',
+            'Kiều', 'Xuân Diệu', 'Tâm Hồn', 'Mùa Đông'
+          ]
+        }
+      ];
 
       /* =========================================================================
          2. MATH & DETERMINISTIC PRNG HELPERS
@@ -542,14 +673,14 @@
       }
 
       /* =========================================================================
-         3. UI CONTROLS, NAME MODAL & MP3 + WEB AUDIO FALLBACK PLAYER
+         3. UI CONTROLS, 6-MODE SELECTOR & MP3 + WEB AUDIO FALLBACK PLAYER
          ========================================================================= */
       const welcomeModal = document.getElementById('welcome-modal');
       const nameInput = document.getElementById('user-name-input');
       const btnOpenCard = document.getElementById('btn-open-card');
-      const topBar = document.getElementById('top-bar');
+      const topUI = document.getElementById('top-ui');
+      const modeStrip = document.getElementById('mode-strip');
       const musicBar = document.getElementById('music-bar');
-      const btnMode = document.getElementById('btn-mode');
       const btnReplay = document.getElementById('btn-replay');
       const btnRename = document.getElementById('btn-rename');
       const btnPrev = document.getElementById('btn-prev');
@@ -561,7 +692,30 @@
       let userName = 'Bạn';
       let hasStarted = false;
       let animTime = 0;
-      let treeMode = 'classic'; // 'classic' | 'academic'
+      let currentModeId = 'classic';
+
+      // Build 6-Mode Pill Buttons
+      const modeButtons = new Map();
+      TREE_MODES.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.className = 'mode-pill' + (m.id === currentModeId ? ' active' : '');
+        btn.textContent = m.label;
+        btn.style.setProperty('--pill-accent', m.accent);
+        btn.style.setProperty('--pill-glow', m.glow);
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', m.id === currentModeId ? 'true' : 'false');
+        btn.addEventListener('click', () => triggerBlizzardSwitch(m.id));
+        modeStrip.appendChild(btn);
+        modeButtons.set(m.id, btn);
+      });
+
+      function updateModeButtonsUI() {
+        modeButtons.forEach((btn, id) => {
+          const isActive = id === currentModeId;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+      }
 
       // Populate track selector
       PLAYLIST.forEach((track, idx) => {
@@ -582,7 +736,6 @@
       let fallbackTimer = null;
       let fallbackNoteIdx = 0;
 
-      // 4 distinct Christmas melodies for fallback
       const FALLBACK_MELODIES = [
         // 0: Jingle Bells
         [
@@ -648,7 +801,8 @@
           if (!audioCtx) audioCtx = new AC();
           if (audioCtx.state === 'suspended') audioCtx.resume();
           usingFallback = true;
-          musicBadge.classList.add('show');
+          musicBadge.textContent = 'Nhạc mẫu';
+          musicBadge.classList.remove('mp3');
           stopFallback();
           fallbackNoteIdx = 0;
           runFallbackLoop();
@@ -668,7 +822,8 @@
         stopFallback();
         audioEl.pause();
         usingFallback = false;
-        musicBadge.classList.remove('show');
+        musicBadge.textContent = 'MP3';
+        musicBadge.classList.add('mp3');
 
         isPlaying = true;
         updatePlayButtonUI();
@@ -683,9 +838,7 @@
       }
 
       audioEl.addEventListener('error', () => {
-        if (isPlaying && !usingFallback) {
-          startFallbackSynth();
-        }
+        if (isPlaying && !usingFallback) startFallbackSynth();
       });
 
       audioEl.addEventListener('ended', () => {
@@ -725,7 +878,7 @@
         const cleaned = nameInput.value.trim().slice(0, 24);
         userName = cleaned.length > 0 ? cleaned : 'Bạn';
         welcomeModal.classList.add('hidden');
-        topBar.classList.add('visible');
+        topUI.classList.add('visible');
         musicBar.classList.add('visible');
         if (restartTimeline || !hasStarted) {
           animTime = 0;
@@ -753,51 +906,39 @@
       btnRename.addEventListener('click', openRenameModal);
 
       /* =========================================================================
-         4. BLIZZARD TRANSITION ENGINE (MODE SWITCHING)
+         4. BLIZZARD TRANSITION ENGINE (1.1s LEFT-TO-RIGHT SWEEP)
          ========================================================================= */
       const blizzard = {
         active: false,
         t: 0,
-        duration: 1.55,
+        duration: 1.15,
         swapped: false,
-        targetMode: 'academic',
-        particles: Array.from({ length: 240 }, () => ({
+        targetModeId: 'classic',
+        particles: Array.from({ length: 280 }, () => ({
           x: Math.random(),
           y: Math.random(),
-          len: 28 + Math.random() * 85,
-          speed: 1.15 + Math.random() * 1.4,
-          size: 1.2 + Math.random() * 2.8,
-          alpha: 0.45 + Math.random() * 0.55
+          len: 32 + Math.random() * 90,
+          speed: 1.3 + Math.random() * 1.5,
+          size: 1.4 + Math.random() * 3.0,
+          alpha: 0.5 + Math.random() * 0.5
         }))
       };
 
-      function triggerBlizzardSwitch() {
-        if (blizzard.active) return;
+      function triggerBlizzardSwitch(targetId) {
+        if (targetId === currentModeId && !blizzard.active) return;
         blizzard.active = true;
         blizzard.t = 0;
         blizzard.swapped = false;
-        blizzard.targetMode = treeMode === 'classic' ? 'academic' : 'classic';
-      }
-
-      btnMode.addEventListener('click', triggerBlizzardSwitch);
-
-      function updateModeButtonUI() {
-        if (treeMode === 'classic') {
-          btnMode.textContent = '❄️ Cây: Cổ điển';
-          btnMode.classList.remove('mode-academic');
-        } else {
-          btnMode.textContent = '🧬 Cây: Học thuật';
-          btnMode.classList.add('mode-academic');
-        }
+        blizzard.targetModeId = targetId;
       }
 
       /* =========================================================================
-         5. 3D WINTER, CLASSIC PINE TREE, ACADEMIC STEM TREE, LEDS & ORNAMENTS
+         5. 3D WINTER, CLASSIC PINE, 5 SUBJECT TREES, LEDS & ORNAMENTS
          ========================================================================= */
       const rng = mulberry32(2412);
 
       // 5A. Snowfall & Ground Dots (exact Christmas.py aesthetic)
-      const SNOW_COUNT = 280;
+      const SNOW_COUNT = 260;
       const snowGlyphs = ['.', '.', '+', '*', '*', '+', '.', '.', '*'];
       const snowflakes = Array.from({ length: SNOW_COUNT }, () => ({
         x: rng(),
@@ -808,130 +949,79 @@
       }));
 
       const groundDots = [];
-      for (let r = 42; r < ROWS; r++) {
+      for (let r = 36; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
-          if (rng() > 0.13) {
+          if (rng() > 0.14) {
             groundDots.push({ r, c, ice: 0.17 + rng() * 0.46 });
           }
         }
       }
 
-      // 5B. Classic 3D ASCII Pine Foliage (Enlarged ~18% from Christmas.py, dense & vivid)
+      // 5B. Classic 3D ASCII Pine Foliage (~9,500 points, exact Christmas.py multi-tier silhouette)
       const foliageChars = 'vxVxXvVxW%&*+';
       const foliagePoints = [];
       const hMin = 12.0;
-      const hMax = 61.5;
-      const hLevels = [12.0, 19.5, 24.5, 27.0, 35.0, 37.5, 46.5, 49.0, 58.0, 61.5];
-      const rLevels = [2.6,  9.2,  14.2, 11.6, 22.0, 19.2, 31.2, 27.8, 39.8, 37.2];
+      const hMax = 55.0;
+      const hLevels = [12, 19, 23, 25, 32, 34, 42, 44, 52, 55];
+      const rLevels = [2.4, 8.2, 12.8, 10.4, 19.6, 17.2, 28.8, 25.4, 36.8, 34.4];
 
-      for (let h = hMin; h <= hMax; h += 0.5) {
+      for (let h = hMin; h <= hMax; h += 0.45) {
         const baseR = interp(h, hLevels, rLevels);
-        const angleSteps = Math.max(28, Math.floor(baseR * 5.6));
+        const angleSteps = Math.max(30, Math.floor(baseR * 5.2));
         for (let i = 0; i < angleSteps; i++) {
           const a = (i / angleSteps) * TAU + h * 0.19;
           let r = baseR * (1 + 0.056 * Math.cos(8 * a + h * 0.18) + 0.034 * Math.sin(13 * a - h * 0.14));
-          r += 0.45 * Math.cos(17 * a + h * 0.4) + (rng() - 0.5) * 0.52;
-          const x = r * Math.sin(a);
-          const z = r * Math.cos(a);
-          let y = h + (0.40 * Math.sin(9 * a + h * 0.25) + 0.32 * Math.cos(4 * a)) * (h / 58);
-          y -= 1.8 * Math.pow(h / 61.5, 4);
+          r += 0.45 * Math.cos(17 * a + h * 0.4) + (rng() - 0.5) * 0.48;
+          const px = r * Math.sin(a);
+          const pz = r * Math.cos(a);
+          let py = h + (0.41 * Math.sin(9 * a + h * 0.25) + 0.33 * Math.cos(4 * a)) * (h / 50);
+          py -= 1.8 * Math.pow(h / 55, 4);
 
           const hNorm = (hMax - h) / (hMax - hMin); // 0 = bottom, 1 = top
           const born = TIMELINE.foliageStart + hNorm * (TIMELINE.foliageEnd - TIMELINE.foliageStart - 0.35)
             + 0.08 * Math.sin(5 * a + h * 0.17);
 
           foliagePoints.push({
-            x, y, z, a, born,
+            px, py, pz, a, born,
             ch: foliageChars[Math.floor(rng() * foliageChars.length)],
             tint: (0.52 + rng() * 0.62) * (0.88 + 0.12 * Math.cos(8 * a + h * 0.18))
           });
         }
       }
 
-      // 5C. Academic 3D Tree Tokens (Math, Chemistry, Physics, Christmas English)
-      const ACADEMIC_POOL = [
-        // Math (Cyan / Bright Yellow)
-        { text: '∫eˣdx',       color: '#38bdf8', glow: '#0ea5e9' },
-        { text: 'sin²x+cos²x=1', color: '#fde047', glow: '#eab308' },
-        { text: 'e^(iπ)+1=0',  color: '#67e8f9', glow: '#06b6d4' },
-        { text: 'Δ=b²-4ac',    color: '#fde047', glow: '#f59e0b' },
-        { text: 'lim',         color: '#38bdf8', glow: '#0284c7' },
-        { text: '∑',           color: '#fef08a', glow: '#eab308' },
-        { text: '√x',          color: '#67e8f9', glow: '#06b6d4' },
-        { text: 'logₐb',       color: '#38bdf8', glow: '#0ea5e9' },
-        { text: 'π≈3.14',      color: '#fde047', glow: '#f59e0b' },
-        { text: "f'(x)",       color: '#67e8f9', glow: '#06b6d4' },
-        // Chemistry (Neon Green / Cyan)
-        { text: 'H₂SO₄',       color: '#4ade80', glow: '#22c55e' },
-        { text: 'C₆H₁₂O₆',     color: '#34d399', glow: '#10b981' },
-        { text: 'CH₃COOH',     color: '#2dd4bf', glow: '#14b8a6' },
-        { text: 'KMnO₄',       color: '#4ade80', glow: '#22c55e' },
-        { text: 'Fe₃O₄',       color: '#34d399', glow: '#10b981' },
-        { text: 'NaOH',        color: '#2dd4bf', glow: '#14b8a6' },
-        { text: 'NH₃',         color: '#4ade80', glow: '#22c55e' },
-        { text: 'CaCO₃',       color: '#34d399', glow: '#10b981' },
-        { text: 'C₂H₅OH',      color: '#2dd4bf', glow: '#14b8a6' },
-        { text: 'H₂O',         color: '#4ade80', glow: '#22c55e' },
-        { text: 'CO₂',         color: '#34d399', glow: '#10b981' },
-        { text: 'HNO₃',        color: '#2dd4bf', glow: '#14b8a6' },
-        // Physics (Warm Orange / Ice Blue)
-        { text: 'E=mc²',       color: '#fb923c', glow: '#f97316' },
-        { text: 'F=ma',        color: '#fdba74', glow: '#fb923c' },
-        { text: 'U=IR',        color: '#93c5fd', glow: '#3b82f6' },
-        { text: 'pV=nRT',      color: '#fb923c', glow: '#f97316' },
-        { text: 'λ=v/f',       color: '#7dd3fc', glow: '#0ea5e9' },
-        { text: 'W=½mv²',      color: '#fdba74', glow: '#f97316' },
-        { text: 'Q=mcΔt',      color: '#93c5fd', glow: '#3b82f6' },
-        { text: 'P=UI',        color: '#fb923c', glow: '#f97316' },
-        { text: 'g=9.8',       color: '#7dd3fc', glow: '#0ea5e9' },
-        // Christmas English (Snow White / Soft Pink)
-        { text: 'MERRY',       color: '#f8fafc', glow: '#e2e8f0' },
-        { text: 'PEACE',       color: '#fbcfe8', glow: '#f472b6' },
-        { text: 'JOY',         color: '#ffffff', glow: '#cbd5e1' },
-        { text: 'LOVE',        color: '#f9a8d4', glow: '#ec4899' },
-        { text: 'HOPE',        color: '#f8fafc', glow: '#e2e8f0' },
-        { text: 'SNOW',        color: '#e0f2fe', glow: '#7dd3fc' },
-        { text: 'STAR',        color: '#fef08a', glow: '#facc15' },
-        { text: 'WISH',        color: '#fbcfe8', glow: '#f472b6' },
-        { text: 'NOEL',        color: '#ffffff', glow: '#e2e8f0' },
-        { text: 'MAGIC',       color: '#f9a8d4', glow: '#ec4899' },
-        { text: 'WARM',        color: '#fed7aa', glow: '#fb923c' },
-        { text: 'DREAM',       color: '#f8fafc', glow: '#e2e8f0' }
-      ];
-
-      const academicNodes = [];
-      let acadIdx = 0;
-      for (let tier = 0; tier < 15; tier++) {
-        const u = tier / 14; // 0 = top, 1 = bottom
-        const y = lerp(15.5, 59.5, u);
-        const radius = interp(y, hLevels, rLevels) * 0.94;
-        const count = Math.max(3, Math.round(2.5 + u * 11.5));
-        for (let j = 0; j < count; j++) {
-          const a = (j / count) * TAU + tier * 0.62;
-          const item = ACADEMIC_POOL[acadIdx % ACADEMIC_POOL.length];
-          acadIdx++;
-          const hNorm = (hMax - y) / (hMax - hMin);
-          const born = TIMELINE.foliageStart + hNorm * (TIMELINE.foliageEnd - TIMELINE.foliageStart - 0.3);
-          academicNodes.push({
-            a, y, radius,
-            text: item.text,
-            color: item.color,
-            glow: item.glow,
-            born,
-            phase: rng() * TAU
-          });
+      // 5C. Pre-build 3D Token Clouds for each of the 5 Subject Modes
+      const subjectClouds = new Map();
+      TREE_MODES.forEach((mode) => {
+        if (!mode.tokens) return;
+        const nodes = [];
+        let idx = 0;
+        for (let tier = 0; tier < 15; tier++) {
+          const u = tier / 14; // 0 = top, 1 = bottom
+          const y = lerp(14.5, 53.5, u);
+          const radius = interp(y, hLevels, rLevels) * 0.94;
+          const count = Math.max(3, Math.round(2.5 + u * 11.5));
+          for (let j = 0; j < count; j++) {
+            const a = (j / count) * TAU + tier * 0.65;
+            const text = mode.tokens[idx % mode.tokens.length];
+            const color = mode.palette[idx % mode.palette.length];
+            idx++;
+            const hNorm = (hMax - y) / (hMax - hMin);
+            const born = TIMELINE.foliageStart + hNorm * (TIMELINE.foliageEnd - TIMELINE.foliageStart - 0.3);
+            nodes.push({ a, y, radius, text, color, born });
+          }
         }
-      }
+        subjectClouds.set(mode.id, nodes);
+      });
 
-      // 5D. Continuous 4-Loop Spiral LED Light Strand (Stage 2)
-      const LED_COUNT = 520;
+      // 5D. Continuous 4.15-Loop Spiral LED Light Strand (Stage 2)
+      const LED_COUNT = 540;
       const ledPoints = [];
       for (let i = 0; i < LED_COUNT; i++) {
         const u = i / (LED_COUNT - 1); // 0 = bottom, 1 = top
-        const wire = u * 4.35 * TAU;
-        const wy = 58.2 - u * 43.0 + 0.7 * Math.sin(3 * wire);
-        const wr = interp(wy, hLevels, rLevels) + 1.1;
-        const born = lerp(TIMELINE.ledStart, TIMELINE.ledEnd - 0.15, u);
+        const wire = u * 4.15 * TAU;
+        const wy = 52.5 - u * 38.2 + 0.68 * Math.sin(3 * wire);
+        const wr = interp(wy, hLevels, rLevels) + 1.2;
+        const born = lerp(TIMELINE.ledStart, TIMELINE.ledEnd - 0.12, u);
         ledPoints.push({
           wire, wy, wr,
           lag: rng() * TAU,
@@ -951,14 +1041,14 @@
       const ORNAMENT_SMALL = [[-1, 0], [0, -1], [0, 0], [0, 1], [1, 0]];
       const ORNAMENT_LARGE = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [1, 0]];
       const baubles = [];
-      [[19, 4], [26, 6], [33, 8], [40, 10], [47, 12], [55, 14]].forEach(([row, count]) => {
+      [[18, 4], [24, 6], [30, 8], [36, 10], [42, 12], [49, 14]].forEach(([row, count]) => {
         for (let j = 0; j < count; j++) {
           const a = TAU * (j / count + row * 0.057);
-          const y = row + (rng() - 0.5) * 2.4;
-          const r = interp(y, hLevels, rLevels) + 0.5;
+          const y = row + (rng() - 0.5) * 2.2;
+          const r = interp(y, hLevels, rLevels) + 0.6;
           const roll = rng();
           const colorIdx = roll < 0.45 ? 0 : roll < 0.68 ? 1 : roll < 0.86 ? 2 : 3;
-          const hNorm = clamp((57 - y) / (57 - 18), 0, 1);
+          const hNorm = clamp((51 - y) / (51 - 17), 0, 1);
           const born = lerp(TIMELINE.ornamentStart, TIMELINE.ornamentEnd - 0.15, hNorm);
           baubles.push({ a, r, y, colorIdx, born });
         }
@@ -994,10 +1084,8 @@
       }
 
       function pxEllipse(g, cx, cy, rx, ry, fill, stroke) {
-        const x0 = Math.floor(cx - rx);
-        const x1 = Math.ceil(cx + rx);
-        const y0 = Math.floor(cy - ry);
-        const y1 = Math.ceil(cy + ry);
+        const x0 = Math.floor(cx - rx), x1 = Math.ceil(cx + rx);
+        const y0 = Math.floor(cy - ry), y1 = Math.ceil(cy + ry);
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
             const dx = (x - cx) / (rx + 0.25);
@@ -1449,15 +1537,15 @@
       const stageCanvas = createCanvas(STAGE_W, STAGE_H);
       const sctx = stageCanvas.getContext('2d');
 
-      // Rock-solid Z-Buffer using Float32Array + Int32Array (zero float-equality bugs!)
-      const depthBuf = new Float32Array(ROWS * COLS);
-      const cellLeafIdx = new Int32Array(ROWS * COLS);
+      // 100% Safe Integer-Index Z-Buffer (Float32Array + Int32Array)
+      const depth = new Float32Array(ROWS * COLS);
+      const bestIdx = new Int32Array(ROWS * COLS);
 
       let viewW = window.innerWidth;
       let viewH = window.innerHeight;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let stageRect = { dx: 0, dy: 0, scale: 1 };
-      let bubbleBounds = null; // In stage coordinates for tap-to-rename
+      let bubbleBounds = null;
 
       function handleResize() {
         viewW = window.innerWidth;
@@ -1625,9 +1713,9 @@
           blizzard.t += dt;
           const p = blizzard.t / blizzard.duration;
           if (!blizzard.swapped && p >= 0.48) {
-            treeMode = blizzard.targetMode;
+            currentModeId = blizzard.targetModeId;
             blizzard.swapped = true;
-            updateModeButtonUI();
+            updateModeButtonsUI();
           }
           const intensity = Math.sin(clamp(p, 0, 1) * Math.PI);
           shakeX = (Math.random() - 0.5) * 10 * intensity;
@@ -1635,7 +1723,9 @@
           if (p >= 1) blizzard.active = false;
         }
 
-        // 1. Background (Exact Christmas.py winter night sky + radial cyan glow)
+        const activeMode = TREE_MODES.find((m) => m.id === currentModeId) || TREE_MODES[0];
+
+        // 1. Background (Christmas.py winter night sky + subtle radial glow)
         const skyGrad = sctx.createRadialGradient(STAGE_W * 0.5, STAGE_H * 0.47, 15, STAGE_W * 0.5, STAGE_H * 0.47, 460);
         skyGrad.addColorStop(0, '#071b27');
         skyGrad.addColorStop(0.55, '#040a14');
@@ -1643,9 +1733,10 @@
         sctx.fillStyle = skyGrad;
         sctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
-        const cw = STAGE_W / COLS;
-        const ch = 11.2;
-        const gridTop = 26;
+        // Grid mapping onto 720x900 stage (scaled up so tree is large & bold)
+        const cw = STAGE_W / COLS; // ~6.99px
+        const ch = 12.2;
+        const gridTop = 36;
 
         sctx.textAlign = 'center';
         sctx.textBaseline = 'middle';
@@ -1672,50 +1763,52 @@
 
         // 3. STAGE 1: Wooden ASCII Trunk (Bottom-to-Top)
         sctx.font = '700 11px "Courier New", monospace';
-        for (let j = 69; j >= 58; j--) {
-          if (t < TIMELINE.trunkStart + 0.032 * (69 - j)) continue;
-          const half = j > 66 ? 3 : 2;
+        for (let j = 63; j >= 52; j--) {
+          if (t < TIMELINE.trunkStart + 0.032 * (63 - j)) continue;
+          const half = j > 60 ? 3 : 2;
           const bark = half === 3 ? 'H|HH|HH' : 'HH|HH';
           sctx.fillStyle = '#dd8948';
           for (let k = 0; k < bark.length; k++) {
-            const col = CENTER_COL - half + k;
+            const col = CENTER - half + k;
             sctx.fillText(bark[k], col * cw + cw * 0.5, gridTop + j * ch);
           }
         }
 
-        // 4. STAGE 1: 3D Rotating Tree Foliage (Classic ASCII OR Academic STEM/English)
-        depthBuf.fill(-1e9);
+        // 4. STAGE 1: 3D Rotating Tree Foliage (Integer-Index Z-Buffer)
+        depth.fill(-1e9);
+        bestIdx.fill(-1);
         const cosS = Math.cos(spinAngle);
         const sinS = Math.sin(spinAngle);
 
-        if (treeMode === 'classic') {
-          cellLeafIdx.fill(-1);
-          for (let i = 0; i < foliagePoints.length; i++) {
-            const p = foliagePoints[i];
-            const rx = p.x * cosS + p.z * sinS;
-            const rz = p.z * cosS - p.x * sinS;
-            const born = p.born - 0.015 * rz;
-            if (t < born || rz <= -1.2) continue;
+        // Populate Z-buffer from foliage points (used for Classic leaves AND subtle themed dust in subject modes)
+        for (let i = 0; i < foliagePoints.length; i++) {
+          const p = foliagePoints[i];
+          const x = p.px * cosS + p.pz * sinS;
+          const z = p.pz * cosS - p.px * sinS;
+          const born = p.born - 0.015 * z;
+          if (t < born || z <= -1.5) continue;
 
-            const row = Math.round(p.y + 0.105 * rz);
-            const col = CENTER_COL + Math.round(rx);
-            if (row < 0 || row >= ROWS || col < 0 || col >= COLS) continue;
+          const col = Math.round(CENTER + x);
+          const row = Math.round(p.py + 0.107 * z);
+          if (row < 0 || row >= ROWS || col < 0 || col >= COLS) continue;
 
-            const cell = row * COLS + col;
-            if (rz > depthBuf[cell]) {
-              depthBuf[cell] = rz;
-              cellLeafIdx[cell] = i;
-            }
+          const cell = row * COLS + col;
+          if (z > depth[cell]) {
+            depth[cell] = z;
+            bestIdx[cell] = i;
           }
+        }
 
-          sctx.font = '700 11px "Courier New", monospace';
+        if (currentModeId === 'classic') {
+          // CLASSIC ASCII GREEN PINE TREE
+          sctx.font = '700 11.5px "Courier New", monospace';
           for (let cell = 0; cell < ROWS * COLS; cell++) {
-            const idx = cellLeafIdx[cell];
+            const idx = bestIdx[cell];
             if (idx === -1) continue;
 
             const p = foliagePoints[idx];
-            const rz = depthBuf[cell];
-            const age = t - (p.born - 0.015 * rz);
+            const z = depth[cell];
+            const age = t - (p.born - 0.015 * z);
             const row = Math.floor(cell / COLS);
             const col = cell % COLS;
 
@@ -1735,27 +1828,32 @@
             sctx.fillText(ch, col * cw + cw * 0.5, gridTop + row * ch);
           }
         } else {
-          // ACADEMIC STEM & ENGLISH 3D TREE MODE
-          // First populate a subtle background pine depth silhouette so LEDs/ornaments depth-test naturally
+          // 5 SUBJECT TREES: Subtle themed foliage dust + 3D rotating subject tokens
+          const [dr, dg, db] = activeMode.dustRGB;
+          sctx.font = '700 10px "Courier New", monospace';
+          for (let cell = 0; cell < ROWS * COLS; cell += 2) {
+            const idx = bestIdx[cell];
+            if (idx === -1) continue;
+            const p = foliagePoints[idx];
+            const row = Math.floor(cell / COLS);
+            const col = cell % COLS;
+            const light = 0.35 + 0.45 * (0.5 + 0.5 * Math.cos(p.a + spinAngle + 0.54));
+            sctx.fillStyle = `rgba(${dr},${dg},${db},${(light * 0.28).toFixed(2)})`;
+            sctx.fillText(p.ch, col * cw + cw * 0.5, gridTop + row * ch);
+          }
+
+          const nodes = subjectClouds.get(currentModeId) || [];
           const projected = [];
-          for (let i = 0; i < academicNodes.length; i++) {
-            const n = academicNodes[i];
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
             if (t < n.born) continue;
             const a = n.a + spinAngle;
             const rx = n.radius * Math.sin(a);
             const rz = n.radius * Math.cos(a);
-            const row = n.y + 0.105 * rz;
-            const col = CENTER_COL + rx;
+            const row = n.y + 0.107 * rz;
+            const col = CENTER + rx;
             const age = t - n.born;
-            projected.push({ n, rx, rz, row, col, age });
-
-            // Mark approximate depth for LED/ornament occlusion
-            const rInt = Math.round(row);
-            const cInt = Math.round(col);
-            if (rInt >= 0 && rInt < ROWS && cInt >= 0 && cInt < COLS) {
-              const cell = rInt * COLS + cInt;
-              if (rz > depthBuf[cell]) depthBuf[cell] = rz;
-            }
+            projected.push({ n, rz, row, col, age });
           }
 
           // Painter's algorithm: back-to-front
@@ -1764,23 +1862,23 @@
           sctx.save();
           for (let i = 0; i < projected.length; i++) {
             const { n, rz, row, col, age } = projected[i];
-            const depthNorm = clamp((rz + n.radius) / (2 * n.radius + 0.01), 0, 1); // 0=back, 1=front
+            const depthNorm = clamp((rz + n.radius) / (2 * n.radius + 0.01), 0, 1);
             const alpha = (0.24 + 0.76 * depthNorm) * smooth(age / 0.35);
-            const fontSize = Math.round(9 + 5.5 * depthNorm);
+            const fontSize = Math.round(9.5 + 5.5 * depthNorm);
             const px = col * cw + cw * 0.5;
             const py = gridTop + row * ch;
 
             sctx.globalAlpha = alpha;
             sctx.font = `800 ${fontSize}px "Be Vietnam Pro", "Courier New", monospace`;
-            sctx.shadowColor = n.glow;
-            sctx.shadowBlur = depthNorm > 0.55 ? 10 : 0;
-            sctx.fillStyle = age < 0.25 ? '#ffffff' : n.color;
+            sctx.shadowColor = n.color;
+            sctx.shadowBlur = depthNorm > 0.52 ? 10 : 0;
+            sctx.fillStyle = age < 0.22 ? '#ffffff' : n.color;
             sctx.fillText(n.text, px, py);
           }
           sctx.restore();
         }
 
-        // 5. STAGE 2: Continuous 3D Spiral LED Light Strand
+        // 5. STAGE 2: Continuous 3D Spiral LED Light Strand (Visible on ALL 6 Modes!)
         if (t >= TIMELINE.ledStart) {
           for (let i = 0; i < ledPoints.length; i++) {
             const lp = ledPoints[i];
@@ -1788,13 +1886,14 @@
 
             const a = lp.wire + spinAngle;
             const rz = lp.wr * Math.cos(a);
-            if (rz <= -1.0) continue;
+            if (rz <= -1.5) continue;
 
-            const col = CENTER_COL + Math.round(lp.wr * Math.sin(a));
-            const row = Math.round(lp.wy + 0.105 * rz);
+            const col = Math.round(CENTER + lp.wr * Math.sin(a));
+            const row = Math.round(lp.wy + 0.107 * rz);
             if (row < 0 || row >= ROWS || col < 0 || col >= COLS) continue;
 
-            if (treeMode === 'classic' && rz < depthBuf[row * COLS + col] - 3.0) continue;
+            const cell = row * COLS + col;
+            if (currentModeId === 'classic' && rz < depth[cell] - 3.5) continue;
 
             const pulse = Math.pow(0.5 + 0.5 * Math.cos(4.2 * t + lp.lag), 3);
             const lit = lp.isBulb;
@@ -1805,13 +1904,13 @@
 
             sctx.save();
             if (lit) {
-              sctx.shadowColor = 'rgba(255, 195, 75, 0.95)';
-              sctx.shadowBlur = 10 + pulse * 10;
-              sctx.font = '700 12px "Courier New", monospace';
+              sctx.shadowColor = 'rgba(255, 195, 75, 0.98)';
+              sctx.shadowBlur = 12 + pulse * 10;
+              sctx.font = '700 12.5px "Courier New", monospace';
             } else {
-              sctx.shadowColor = 'rgba(255, 210, 110, 0.6)';
+              sctx.shadowColor = 'rgba(255, 210, 110, 0.65)';
               sctx.shadowBlur = 4;
-              sctx.font = '700 10px "Courier New", monospace';
+              sctx.font = '700 10.5px "Courier New", monospace';
             }
             sctx.fillStyle = `rgb(${Math.min(255, Math.round(255 * tone))},${Math.min(255, Math.round(234 * tone))},${Math.min(255, Math.round(162 * tone))})`;
             sctx.fillText(ch, px, py);
@@ -1831,14 +1930,14 @@
             const rz = b.r * Math.cos(a);
             if (rz < -1.0) continue;
 
-            const col = CENTER_COL + Math.round(b.r * Math.sin(a));
-            const row = Math.round(b.y + 0.105 * rz);
+            const col = Math.round(CENTER + b.r * Math.sin(a));
+            const row = Math.round(b.y + 0.107 * rz);
             if (row < 1 || row >= ROWS - 1 || col < 1 || col >= COLS - 1) continue;
-            if (treeMode === 'classic' && depthBuf[row * COLS + col] > rz + 2.2) continue;
+            if (currentModeId === 'classic' && depth[row * COLS + col] > rz + 2.4) continue;
 
             const baseColor = ORNAMENT_COLORS[b.colorIdx];
             const shine = 0.84 + 0.16 * Math.cos(i + 2 * t);
-            const offsets = b.y < 32 ? ORNAMENT_SMALL : ORNAMENT_LARGE;
+            const offsets = b.y < 30 ? ORNAMENT_SMALL : ORNAMENT_LARGE;
 
             sctx.shadowColor = `rgb(${baseColor[0]},${baseColor[1]},${baseColor[2]})`;
             sctx.shadowBlur = 9;
@@ -1865,13 +1964,13 @@
         if (t >= TIMELINE.starStart) {
           const starAge = t - TIMELINE.starStart;
           const starReveal = smooth(starAge / (TIMELINE.starEnd - TIMELINE.starStart));
-          const starCX = CENTER_COL * cw + cw * 0.5;
-          const starCY = gridTop + 10.6 * ch;
+          const starCX = CENTER * cw + cw * 0.5;
+          const starCY = gridTop + 9.2 * ch;
           const pulse = 0.90 + 0.16 * Math.sin(3.4 * t);
 
           sctx.save();
           sctx.globalCompositeOperation = 'lighter';
-          const haloR = (68 + 16 * pulse) * starReveal;
+          const haloR = (70 + 16 * pulse) * starReveal;
           const halo = sctx.createRadialGradient(starCX, starCY, 2, starCX, starCY, haloR);
           halo.addColorStop(0, `rgba(255, 253, 220, ${(0.88 * starReveal).toFixed(2)})`);
           halo.addColorStop(0.28, `rgba(255, 222, 95, ${(0.52 * starReveal).toFixed(2)})`);
@@ -1883,7 +1982,7 @@
           sctx.fill();
 
           if (starReveal > 0.45) {
-            const rayLen = (36 + 14 * Math.sin(4.2 * t)) * starReveal;
+            const rayLen = (38 + 14 * Math.sin(4.2 * t)) * starReveal;
             sctx.strokeStyle = `rgba(255, 245, 185, ${(0.42 * starReveal).toFixed(2)})`;
             sctx.lineWidth = 2;
             for (let r = 0; r < 4; r++) {
@@ -1910,7 +2009,7 @@
               const ch = line[col];
               if (ch === ' ') continue;
               const px = starCX + (col - (line.length - 1) / 2) * (cw * 0.96);
-              const py = starCY + (row - (totalStarRows - 1) / 2) * 9.2;
+              const py = starCY + (row - (totalStarRows - 1) / 2) * 9.4;
               sctx.fillStyle = rAge < 0.18 ? '#ffffff' : (ch === '@' ? '#fffef0' : ch === '#' ? '#fff5a8' : '#ffd84d');
               sctx.fillText(ch, px, py);
             }
@@ -1985,12 +2084,12 @@
           drawSpeechBubble(sctx, t);
         }
 
-        // 12. Blit Responsive Centered Stage onto Fullscreen Canvas (with subtle blizzard shake)
+        // 12. Blit Responsive Centered Stage onto Fullscreen Canvas
         ctx.fillStyle = '#03050a';
         ctx.fillRect(0, 0, viewW, viewH);
 
-        const padTop = 36;
-        const padBottom = 46;
+        const padTop = 44;
+        const padBottom = 48;
         const availH = Math.max(200, viewH - padTop - padBottom);
         const scale = Math.min(viewW / STAGE_W, availH / STAGE_H);
         const drawW = STAGE_W * scale;
@@ -2006,25 +2105,23 @@
         if (blizzard.active) {
           const p = clamp(blizzard.t / blizzard.duration, 0, 1);
           const wallCenter = lerp(-viewW * 0.35, viewW * 1.35, p);
-          const wallHalf = viewW * 0.52;
+          const wallHalf = viewW * 0.55;
           const peak = Math.sin(p * Math.PI);
 
-          // Billowing whiteout mist wall
           ctx.save();
           const mist = ctx.createLinearGradient(wallCenter - wallHalf, 0, wallCenter + wallHalf, 0);
           mist.addColorStop(0, 'rgba(225, 244, 255, 0)');
-          mist.addColorStop(0.32, `rgba(235, 248, 255, ${(0.72 * peak).toFixed(2)})`);
-          mist.addColorStop(0.5, `rgba(255, 255, 255, ${(0.96 * peak).toFixed(2)})`);
-          mist.addColorStop(0.68, `rgba(225, 244, 255, ${(0.72 * peak).toFixed(2)})`);
+          mist.addColorStop(0.32, `rgba(235, 248, 255, ${(0.76 * peak).toFixed(2)})`);
+          mist.addColorStop(0.5, `rgba(255, 255, 255, ${(0.98 * peak).toFixed(2)})`);
+          mist.addColorStop(0.68, `rgba(225, 244, 255, ${(0.76 * peak).toFixed(2)})`);
           mist.addColorStop(1, 'rgba(225, 244, 255, 0)');
           ctx.fillStyle = mist;
           ctx.fillRect(0, 0, viewW, viewH);
 
-          // High-speed slanted snow streaks
           ctx.lineCap = 'round';
           for (let i = 0; i < blizzard.particles.length; i++) {
             const pt = blizzard.particles[i];
-            const px = ((pt.x * viewW + blizzard.t * viewW * 1.85 * pt.speed) % (viewW + 240)) - 120;
+            const px = ((pt.x * viewW + blizzard.t * viewW * 2.1 * pt.speed) % (viewW + 240)) - 120;
             const py = ((pt.y * viewH + blizzard.t * viewH * 0.45 * pt.speed) % (viewH + 120)) - 60;
             const distFromWall = Math.abs(px - wallCenter) / (wallHalf * 1.15);
             const localAlpha = clamp(1 - distFromWall, 0, 1) * pt.alpha * peak;
@@ -2047,7 +2144,7 @@
         handleResize();
         if (autoStartFromUrl) {
           welcomeModal.classList.add('hidden');
-          topBar.classList.add('visible');
+          topUI.classList.add('visible');
           musicBar.classList.add('visible');
           hasStarted = true;
         } else {
